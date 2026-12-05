@@ -575,6 +575,10 @@ export type Database = {
         Args: { p_classroom_id: string };
         Returns: { locked: boolean; reason?: string; meeting_link?: string };
       };
+      clear_submission_media: {
+        Args: { p_submission_id: string };
+        Returns: { video_url: string | null; audio_url: string | null };
+      };
       set_classroom_join_lock: { Args: { p_classroom_id: string; p_locked: boolean | null }; Returns: void };
       open_classroom_conversation: { Args: { p_classroom_id: string }; Returns: string };
       set_attendance: {

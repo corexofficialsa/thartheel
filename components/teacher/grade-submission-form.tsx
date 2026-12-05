@@ -10,10 +10,12 @@ export function GradeSubmissionForm({
   submissionId,
   existingGrade,
   existingFeedback,
+  hasRecording = false,
 }: {
   submissionId: string;
   existingGrade?: number | null;
   existingFeedback?: string | null;
+  hasRecording?: boolean;
 }) {
   const [state, formAction, isPending] = useActionToast(gradeSubmission, "Grade saved.");
 
@@ -32,6 +34,9 @@ export function GradeSubmissionForm({
       <Button type="submit" size="sm" disabled={isPending}>
         {isPending ? "Saving..." : "Save"}
       </Button>
+      {hasRecording && (
+        <p className="w-full text-xs text-muted-foreground">Saving a grade deletes this recording. Listen to it first.</p>
+      )}
       {state?.error && <p className="w-full text-xs text-destructive">{state.error}</p>}
     </form>
   );

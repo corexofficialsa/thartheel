@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { parseAllowedModes } from "@/lib/homework/modes";
 import { notify } from "@/lib/notify";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/format-date";
 
@@ -124,7 +125,15 @@ export async function gradeSubmission(_prevState: ActionState, formData: FormDat
 
   if (error) return { error: "Could not save grade." };
 
+  // Graded recordings are deleted to keep storage free; the grade, feedback
+  // and text answer stay. The function only clears the teacher's own graded
+  // submissions, and its paths come from the database, never the form.
+  const { data: cleared } = await supabase.rpc("clear_submission_media", { p_submission_id: submissionId });
+  const paths = [cleared?.video_url, cleared?.audio_url].filter((p): p is string => Boolean(p));
+  if (paths.length > 0) await createAdminClient().storage.from("homework-submissions").remove(paths);
+
   revalidatePath("/teacher/homework");
+  revalidatePath("/student/homework");
 }
 
 // RLS (homework_teacher_write) limits these to the teacher's own homework.

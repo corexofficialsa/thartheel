@@ -251,10 +251,14 @@ export default async function TeacherHomeworkPage() {
                           )}
                         </div>
                         <div className="mt-3">
+                          {grade && !submission.video_url && !submission.audio_url && !submission.text_answer && (
+                            <p className="mb-2 text-xs text-muted-foreground">Recording deleted after grading.</p>
+                          )}
                           <GradeSubmissionForm
                             submissionId={submission.id}
                             existingGrade={grade?.grade}
                             existingFeedback={grade?.feedback}
+                            hasRecording={Boolean(submission.video_url || submission.audio_url)}
                           />
                         </div>
                       </div>
