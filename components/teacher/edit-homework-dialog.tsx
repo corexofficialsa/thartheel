@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AnswerModeCheckboxes } from "@/components/teacher/answer-mode-checkboxes";
 import { updateHomework, type ActionState } from "@/app/(portal)/teacher/homework/actions";
 import type { HomeworkMode } from "@/lib/supabase/types";
-import { limitFileSize } from "@/lib/storage/browser-upload";
+import { shrinkImageThenLimit } from "@/lib/storage/browser-upload";
 
 // datetime-local wants local "YYYY-MM-DDTHH:mm", not an ISO UTC string.
 function toLocalInput(iso: string) {
@@ -78,7 +78,7 @@ export function EditHomeworkDialog({
               name="image"
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
-              onChange={limitFileSize(8)}
+              onChange={shrinkImageThenLimit(8)}
             />
             {homework.attachment_url && (
               <label className="flex items-center gap-2 text-sm text-muted-foreground">

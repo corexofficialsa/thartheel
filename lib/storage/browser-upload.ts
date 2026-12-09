@@ -51,3 +51,43 @@ export function limitFileSize(maxMb: number) {
     input.reportValidity();
   };
 }
+
+const MAX_IMAGE_EDGE = 2000; // still sharp enough to read a mushaf page
+
+// Phone photos are often 4–8 MB and every student downloads them. Shrink to
+// at most 2000 px on the long edge as JPEG before the form sends the file,
+// then apply the size limit. Formats the browser can't decode (e.g. HEIC
+// outside Safari) are left as they are.
+export function shrinkImageThenLimit(maxMb: number) {
+  const limit = limitFileSize(maxMb);
+  return async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (file && file.type.startsWith("image/") && file.type !== "image/gif" && file.size > 400 * 1024) {
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        const context = canvas.getContext("2d");
+        if (context) {
+          context.fillStyle = "#fff"; // transparent PNG areas would turn black in JPEG
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+          if (blob && blob.size < file.size) {
+            const shrunk = new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+            const transfer = new DataTransfer();
+            transfer.items.add(shrunk);
+            input.files = transfer.files;
+          }
+        }
+        bitmap.close();
+      } catch {
+        // Keep the original file.
+      }
+    }
+    limit({ currentTarget: input } as React.ChangeEvent<HTMLInputElement>);
+  };
+}

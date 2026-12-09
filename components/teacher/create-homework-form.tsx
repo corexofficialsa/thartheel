@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { AnswerModeCheckboxes } from "@/components/teacher/answer-mode-checkboxes";
 import { createHomework } from "@/app/(portal)/teacher/homework/actions";
-import { limitFileSize } from "@/lib/storage/browser-upload";
+import { shrinkImageThenLimit } from "@/lib/storage/browser-upload";
 
 export function CreateHomeworkForm({ classrooms }: { classrooms: { id: string; name: string }[] }) {
   const [state, formAction, isPending] = useActionToast(createHomework, "Homework posted.");
@@ -49,7 +49,7 @@ export function CreateHomeworkForm({ classrooms }: { classrooms: { id: string; n
           name="image"
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
-          onChange={limitFileSize(8)}
+          onChange={shrinkImageThenLimit(8)}
         />
         <p className="text-xs text-muted-foreground">e.g. a page of the mushaf or a worksheet. Up to 8 MB.</p>
       </div>

@@ -5,7 +5,7 @@ export function HomeworkImage({ url }: { url: string | null }) {
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className="block w-fit" title="Open full size">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="Homework picture" className="max-h-96 max-w-full rounded-md border object-contain" />
+      <img src={url} alt="Homework picture" loading="lazy" decoding="async" className="max-h-96 max-w-full rounded-md border object-contain" />
     </a>
   );
 }
