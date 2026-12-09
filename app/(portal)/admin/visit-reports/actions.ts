@@ -13,7 +13,7 @@ export async function uploadVisitReport(_prevState: ActionState, formData: FormD
   const notes = formData.get("notes");
   const classroomId = formData.get("classroomId");
   const visitedAt = formData.get("visitedAt");
-  const file = formData.get("file");
+  const filePath = formData.get("filePath");
 
   if (typeof title !== "string" || !title.trim()) return { error: "Enter a title." };
 
@@ -21,14 +21,11 @@ export async function uploadVisitReport(_prevState: ActionState, formData: FormD
   if (!profile) return { error: "Not authenticated." };
   const supabase = await createClient();
 
+  // Optional file, uploaded by the browser to the admin's own folder (lib/storage/browser-upload).
   let fileUrl: string | null = null;
-  if (file instanceof File && file.size > 0) {
-    const path = `${profile.id}/${Date.now()}-${file.name}`;
-    const { error: uploadError } = await supabase.storage.from("halaqa-visit-reports").upload(path, file, {
-      contentType: file.type,
-    });
-    if (uploadError) return { error: "Could not upload the report file." };
-    fileUrl = path;
+  if (typeof filePath === "string" && filePath) {
+    if (!filePath.startsWith(`${profile.id}/`) || filePath.includes("..")) return { error: "Invalid file." };
+    fileUrl = filePath;
   }
 
   const { error } = await supabase.from("halaqa_visit_reports").insert({
@@ -40,7 +37,10 @@ export async function uploadVisitReport(_prevState: ActionState, formData: FormD
     created_by: profile.id,
   });
 
-  if (error) return { error: "Could not save visit report." };
+  if (error) {
+    if (fileUrl) await createAdminClient().storage.from("halaqa-visit-reports").remove([fileUrl]);
+    return { error: "Could not save visit report." };
+  }
 
   revalidatePath("/admin/visit-reports");
   revalidatePath("/board/visit-reports");

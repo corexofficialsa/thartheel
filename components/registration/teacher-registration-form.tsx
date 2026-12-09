@@ -7,6 +7,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RegistrationSuccess } from "./registration-success";
+import { limitFileSize } from "@/lib/storage/browser-upload";
 
 export type RegisterState = { error?: string; success?: boolean } | undefined;
 type RegisterAction = (prevState: RegisterState, formData: FormData) => Promise<RegisterState>;
@@ -120,7 +121,7 @@ export function TeacherRegistrationForm({
 
       <div className="space-y-2">
         <Label htmlFor="cv">CV (PDF)</Label>
-        <Input id="cv" name="cv" type="file" accept="application/pdf" />
+        <Input id="cv" name="cv" type="file" accept="application/pdf" onChange={limitFileSize(8)} />
       </div>
 
       {state?.error && <p className="text-sm text-destructive">{state.error}</p>}

@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { requireRole } from "@/lib/auth/session";
-import { createSignedUrl } from "@/lib/storage/signed-url";
+import { createSignedUrls } from "@/lib/storage/signed-url";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/portal/page-header";
 import { ConfirmDeleteButton } from "@/components/common/confirm-delete-button";
@@ -36,7 +36,7 @@ export default async function TeacherAcademicsPage() {
   const classroomNameById = new Map((classrooms ?? []).map((c) => [c.id, c.name]));
   const levelNameById = new Map((levels ?? []).map((l) => [l.id, l.name]));
 
-  const [{ data: enrollments }, { data: exams }, { data: allEnrollments }, noteUrlEntries] = await Promise.all([
+  const [{ data: enrollments }, { data: exams }, { data: allEnrollments }, notePathUrls] = await Promise.all([
     classroomIds.length > 0
       ? supabase.from("classroom_students").select("student_id").in("classroom_id", classroomIds)
       : Promise.resolve({ data: [] as { student_id: string }[] }),
@@ -50,11 +50,10 @@ export default async function TeacherAcademicsPage() {
     classroomIds.length > 0
       ? supabase.from("classroom_students").select("classroom_id, student_id").in("classroom_id", classroomIds)
       : Promise.resolve({ data: [] as { classroom_id: string; student_id: string }[] }),
-    Promise.all((notes ?? []).map(async (note) => [note.id, await createSignedUrl("teaching-notes", note.file_url)] as const)),
+    createSignedUrls("teaching-notes", (notes ?? []).map((note) => note.file_url)),
   ]);
   const studentIds = [...new Set((enrollments ?? []).map((e) => e.student_id))];
   const examIds = (exams ?? []).map((e) => e.id);
-  const noteUrls = new Map<string, string | null>(noteUrlEntries);
 
   const enrolledByClassroom = new Map<string, string[]>();
   for (const row of allEnrollments ?? []) {
@@ -239,7 +238,7 @@ export default async function TeacherAcademicsPage() {
               <CardTitle>Upload a teaching note</CardTitle>
             </CardHeader>
             <CardContent>
-              <UploadTeachingNoteForm levels={levels ?? []} />
+              <UploadTeachingNoteForm levels={levels ?? []} userId={profile.id} />
             </CardContent>
           </Card>
           <Card>
@@ -249,7 +248,7 @@ export default async function TeacherAcademicsPage() {
             <CardContent className="space-y-2">
               {(notes ?? []).length === 0 && <p className="text-sm text-muted-foreground">No notes uploaded yet.</p>}
               {(notes ?? []).map((note) => {
-                const url = noteUrls.get(note.id);
+                const url = notePathUrls.get(note.file_url) ?? null;
                 return (
                   <div key={note.id} className="flex items-center justify-between rounded-md border px-3 py-2 text-sm">
                     <div className="flex items-center gap-2">

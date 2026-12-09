@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Download, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { CalendarClock, ChevronDown, Download, ImageIcon, Plus, RotateCcw } from "lucide-react";
 import { DeleteRecordButton } from "@/components/finance/delete-record-button";
 import { CreateHomeworkForm } from "@/components/teacher/create-homework-form";
 import { EditHomeworkDialog } from "@/components/teacher/edit-homework-dialog";
 import { GradeSubmissionForm } from "@/components/teacher/grade-submission-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { requireRole } from "@/lib/auth/session";
-import { createSignedUrl } from "@/lib/storage/signed-url";
+import { createSignedUrls } from "@/lib/storage/signed-url";
 import { createClient } from "@/lib/supabase/server";
 import type { HomeworkMode } from "@/lib/supabase/types";
 import { allowResubmission, deleteHomework } from "./actions";
 import { PageHeader } from "@/components/portal/page-header";
 import { formatDateTime } from "@/lib/format-date";
+import { cn } from "@/lib/utils";
 import { HomeworkImage } from "@/components/homework/homework-image";
 
 export const metadata: Metadata = { title: "Homework" };
@@ -73,8 +73,28 @@ function SubmissionMedia({ kind, url }: { kind: "video" | "audio"; url: string |
   );
 }
 
-export default async function TeacherHomeworkPage() {
+// Request time for this render (pages here are always rendered per request).
+function requestTime() {
+  return Date.now();
+}
+
+// "in 3 days", "2 hours ago": quicker to scan in a list than a full date.
+function relativeDue(iso: string) {
+  const diff = new Date(iso).getTime() - Date.now();
+  const abs = Math.abs(diff);
+  const [value, unit] =
+    abs < 3_600_000
+      ? [Math.round(abs / 60_000), "minute"]
+      : abs < 86_400_000
+        ? [Math.round(abs / 3_600_000), "hour"]
+        : [Math.round(abs / 86_400_000), "day"];
+  const amount = `${Math.max(value, 1)} ${unit}${Math.max(value, 1) === 1 ? "" : "s"}`;
+  return diff >= 0 ? `due in ${amount}` : `closed ${amount} ago`;
+}
+
+export default async function TeacherHomeworkPage({ searchParams }: { searchParams: Promise<{ classroom?: string }> }) {
   const profile = await requireRole("teacher");
+  const { classroom: classroomFilter } = await searchParams;
   const supabase = await createClient();
 
   const { data: classrooms } = await supabase
@@ -150,12 +170,8 @@ export default async function TeacherHomeworkPage() {
   const mediaPaths = (submissions ?? []).flatMap((s) => [s.video_url, s.audio_url].filter((p): p is string => Boolean(p)));
   const attachmentPaths = (homeworkList ?? []).map((h) => h.attachment_url).filter((p): p is string => Boolean(p));
   const [signedUrls, attachmentUrls] = await Promise.all([
-    Promise.all(mediaPaths.map(async (path) => [path, await createSignedUrl("homework-submissions", path)] as const)).then(
-      (entries) => new Map<string, string | null>(entries)
-    ),
-    Promise.all(
-      attachmentPaths.map(async (path) => [path, await createSignedUrl("homework-attachments", path)] as const)
-    ).then((entries) => new Map<string, string | null>(entries)),
+    createSignedUrls("homework-submissions", mediaPaths),
+    createSignedUrls("homework-attachments", attachmentPaths),
   ]);
 
   const submissionsByHomeworkId = new Map<string, NonNullable<typeof submissions>>();
@@ -171,124 +187,262 @@ export default async function TeacherHomeworkPage() {
     studentsByClassroom.set(e.classroom_id, list);
   }
 
+  const activeClassroom = classroomFilter && classroomNameById.has(classroomFilter) ? classroomFilter : null;
+  const visible = (homeworkList ?? []).filter((hw) => !activeClassroom || hw.classroom_id === activeClassroom);
+  const now = requestTime();
+  // Open: soonest due first. Closed: most recent first (already ordered so).
+  const open = visible.filter((hw) => new Date(hw.due_date).getTime() >= now).reverse();
+  const closed = visible.filter((hw) => new Date(hw.due_date).getTime() < now);
+  const toGradeTotal = visible.reduce(
+    (sum, hw) => sum + (submissionsByHomeworkId.get(hw.id) ?? []).filter((s) => !gradeBySubmissionId.has(s.id)).length,
+    0
+  );
+
+  function renderHomework(hw: NonNullable<typeof homeworkList>[number]) {
+    const hwSubmissions = submissionsByHomeworkId.get(hw.id) ?? [];
+    const isPastDue = new Date(hw.due_date).getTime() < now;
+    const enrolled = studentsByClassroom.get(hw.classroom_id) ?? [];
+    const submittedIds = new Set(hwSubmissions.map((s) => s.student_id));
+    const missing = enrolled.filter((id) => !submittedIds.has(id));
+    const toGrade = hwSubmissions.filter((s) => !gradeBySubmissionId.has(s.id));
+    const graded = hwSubmissions.filter((s) => gradeBySubmissionId.has(s.id));
+    const percent = enrolled.length > 0 ? Math.round((Math.min(hwSubmissions.length, enrolled.length) / enrolled.length) * 100) : 0;
+    const imageUrl = hw.attachment_url ? (attachmentUrls.get(hw.attachment_url) ?? null) : null;
+
+    function renderSubmission(submission: (typeof hwSubmissions)[number]) {
+      const grade = gradeBySubmissionId.get(submission.id);
+      return (
+        <details
+          key={submission.id}
+          open={!grade}
+          className="group/sub rounded-lg border bg-background/60 text-sm open:shadow-sm"
+        >
+          <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">
+              {(studentNameById.get(submission.student_id) ?? "S").slice(0, 1).toUpperCase()}
+            </span>
+            <span className="min-w-0 flex-1 truncate font-medium">{studentNameById.get(submission.student_id) ?? "Student"}</span>
+            {grade ? (
+              <Badge variant="secondary">Grade {grade.grade ?? "—"}</Badge>
+            ) : (
+              <Badge>To grade</Badge>
+            )}
+            <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/sub:rotate-180" />
+          </summary>
+          <div className="space-y-3 border-t px-3 pb-3 pt-3">
+            {submission.text_answer && <p className="whitespace-pre-line text-muted-foreground">{submission.text_answer}</p>}
+            {(submission.video_url || submission.audio_url) && (
+              <div className="flex flex-wrap gap-3">
+                {submission.video_url && <SubmissionMedia kind="video" url={signedUrls.get(submission.video_url) ?? null} />}
+                {submission.audio_url && <SubmissionMedia kind="audio" url={signedUrls.get(submission.audio_url) ?? null} />}
+              </div>
+            )}
+            {grade && !submission.video_url && !submission.audio_url && !submission.text_answer && (
+              <p className="text-xs text-muted-foreground">Recording deleted after grading.</p>
+            )}
+            <GradeSubmissionForm
+              submissionId={submission.id}
+              existingGrade={grade?.grade}
+              existingFeedback={grade?.feedback}
+              hasRecording={Boolean(submission.video_url || submission.audio_url)}
+            />
+            {(grade || isPastDue) && (
+              <AllowResubmitButton
+                homeworkId={hw.id}
+                studentId={submission.student_id}
+                granted={grantKeys.has(`${hw.id}:${submission.student_id}`)}
+                label="Allow resubmission"
+              />
+            )}
+          </div>
+        </details>
+      );
+    }
+
+    return (
+      <details key={hw.id} className="group overflow-hidden rounded-xl border bg-card transition-shadow open:shadow-soft">
+        <summary className="flex cursor-pointer list-none items-start gap-3 p-4 hover:bg-muted/40 [&::-webkit-details-marker]:hidden">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex items-start gap-2">
+              <p className="min-w-0 flex-1 font-medium leading-snug" dir="auto">
+                {hw.title}
+              </p>
+              {toGrade.length > 0 && (
+                <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+                  {toGrade.length} to grade
+                </span>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <span>{classroomNameById.get(hw.classroom_id) ?? "Classroom"}</span>
+              <span className="inline-flex items-center gap-1" title={formatDateTime(hw.due_date)}>
+                <CalendarClock className="size-3" /> {relativeDue(hw.due_date)}
+              </span>
+              {hw.attachment_url && (
+                <span className="inline-flex items-center gap-1">
+                  <ImageIcon className="size-3" /> Picture
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+                <div
+                  className={cn("h-full rounded-full", percent === 100 ? "bg-emerald-500" : "bg-primary")}
+                  style={{ width: `${percent}%` }}
+                />
+              </div>
+              <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                {hwSubmissions.length}/{enrolled.length} submitted
+              </span>
+            </div>
+          </div>
+          <ChevronDown className="mt-0.5 size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+
+        <div className="space-y-5 border-t px-4 pb-4 pt-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-2">
+              <p className="text-xs text-muted-foreground">Due {formatDateTime(hw.due_date)}</p>
+              <div className="flex flex-wrap gap-1">
+                {hw.allowed_modes.map((m) => (
+                  <Badge key={m} variant="outline">
+                    {MODE_LABEL[m]}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center gap-1">
+              <EditHomeworkDialog homework={hw} />
+              <DeleteRecordButton
+                action={deleteHomework}
+                fieldName="homeworkId"
+                fieldValue={hw.id}
+                itemLabel={`"${hw.title}" and all of its submissions and grades`}
+              />
+            </div>
+          </div>
+
+          {(hw.description || hw.attachment_url) && (
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+              {hw.description && (
+                <p className="whitespace-pre-line text-sm text-muted-foreground" dir="auto">
+                  {hw.description}
+                </p>
+              )}
+              {hw.attachment_url && (
+                <div className="sm:max-w-56">
+                  <HomeworkImage url={imageUrl} />
+                </div>
+              )}
+            </div>
+          )}
+
+          <section className="space-y-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Submissions · {hwSubmissions.length}
+            </h3>
+            {hwSubmissions.length === 0 ? (
+              <p className="rounded-lg border border-dashed px-3 py-4 text-center text-sm text-muted-foreground">
+                No submissions yet.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {toGrade.map(renderSubmission)}
+                {graded.map(renderSubmission)}
+              </div>
+            )}
+          </section>
+
+          {isPastDue && missing.length > 0 && (
+            <section className="space-y-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Didn&apos;t submit · {missing.length}
+              </h3>
+              <ul className="divide-y rounded-lg border">
+                {missing.map((studentId) => (
+                  <li key={studentId} className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm">
+                    <span className="truncate">{studentNameById.get(studentId) ?? "Student"}</span>
+                    <AllowResubmitButton
+                      homeworkId={hw.id}
+                      studentId={studentId}
+                      granted={grantKeys.has(`${hw.id}:${studentId}`)}
+                      label="Allow late submission"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </details>
+    );
+  }
+
+  const chipClass = (active: boolean) =>
+    cn(
+      "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+      active ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"
+    );
+
   return (
     <div className="space-y-6">
       <PageHeader title="Homework" description="Assign homework and review student submissions." />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Post new homework</CardTitle>
-          <CardDescription>Choose which kinds of answers students can send.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <details className="group rounded-xl border bg-card" open={(homeworkList ?? []).length === 0}>
+        <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
+          <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Plus className="size-4" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-medium">Post new homework</span>
+            <span className="block text-xs text-muted-foreground">Instructions, a picture, and which answers students can send.</span>
+          </span>
+          <ChevronDown className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="border-t p-4">
           <CreateHomeworkForm classrooms={classrooms ?? []} />
-        </CardContent>
-      </Card>
+        </div>
+      </details>
 
-      {(homeworkList ?? []).map((hw) => {
-        const hwSubmissions = submissionsByHomeworkId.get(hw.id) ?? [];
-        const isPastDue = new Date(hw.due_date) < new Date();
-        const submittedIds = new Set(hwSubmissions.map((s) => s.student_id));
-        const missing = (studentsByClassroom.get(hw.classroom_id) ?? []).filter((id) => !submittedIds.has(id));
-        return (
-          <Card key={hw.id}>
-            <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1">
-                <CardTitle>{hw.title}</CardTitle>
-                <CardDescription>
-                  {classroomNameById.get(hw.classroom_id) ?? "Classroom"} — due {formatDateTime(hw.due_date)}
-                </CardDescription>
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {hw.allowed_modes.map((m) => (
-                    <Badge key={m} variant="secondary">
-                      {MODE_LABEL[m]}
-                    </Badge>
-                  ))}
-                  {isPastDue && <Badge variant="outline">Closed</Badge>}
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <EditHomeworkDialog homework={hw} />
-                <DeleteRecordButton
-                  action={deleteHomework}
-                  fieldName="homeworkId"
-                  fieldValue={hw.id}
-                  itemLabel={`"${hw.title}" and all of its submissions and grades`}
-                />
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {hw.description && <p className="whitespace-pre-line text-sm text-muted-foreground">{hw.description}</p>}
-              {hw.attachment_url && <HomeworkImage url={attachmentUrls.get(hw.attachment_url) ?? null} />}
-              <Separator />
-              <p className="text-sm font-medium">Submissions ({hwSubmissions.length})</p>
-              {hwSubmissions.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No submissions yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {hwSubmissions.map((submission) => {
-                    const grade = gradeBySubmissionId.get(submission.id);
-                    return (
-                      <div key={submission.id} className="rounded-lg border p-3 text-sm">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-medium">{studentNameById.get(submission.student_id) ?? "Student"}</p>
-                          {(grade || isPastDue) && (
-                            <AllowResubmitButton
-                              homeworkId={hw.id}
-                              studentId={submission.student_id}
-                              granted={grantKeys.has(`${hw.id}:${submission.student_id}`)}
-                              label="Allow resubmission"
-                            />
-                          )}
-                        </div>
-                        {submission.text_answer && <p className="mt-1 text-muted-foreground">{submission.text_answer}</p>}
-                        <div className="mt-2 flex flex-wrap gap-3">
-                          {submission.video_url && (
-                            <SubmissionMedia kind="video" url={signedUrls.get(submission.video_url) ?? null} />
-                          )}
-                          {submission.audio_url && (
-                            <SubmissionMedia kind="audio" url={signedUrls.get(submission.audio_url) ?? null} />
-                          )}
-                        </div>
-                        <div className="mt-3">
-                          {grade && !submission.video_url && !submission.audio_url && !submission.text_answer && (
-                            <p className="mb-2 text-xs text-muted-foreground">Recording deleted after grading.</p>
-                          )}
-                          <GradeSubmissionForm
-                            submissionId={submission.id}
-                            existingGrade={grade?.grade}
-                            existingFeedback={grade?.feedback}
-                            hasRecording={Boolean(submission.video_url || submission.audio_url)}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-              {isPastDue && missing.length > 0 && (
-                <>
-                  <Separator />
-                  <p className="text-sm font-medium">Didn&apos;t submit ({missing.length})</p>
-                  <ul className="space-y-1">
-                    {missing.map((studentId) => (
-                      <li key={studentId} className="flex items-center justify-between rounded-md border px-3 py-1.5 text-sm">
-                        <span>{studentNameById.get(studentId) ?? "Student"}</span>
-                        <AllowResubmitButton
-                          homeworkId={hw.id}
-                          studentId={studentId}
-                          granted={grantKeys.has(`${hw.id}:${studentId}`)}
-                          label="Allow late submission"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </CardContent>
-          </Card>
-        );
-      })}
+      {(classrooms ?? []).length > 1 && (
+        <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter by classroom">
+          <Link href="/teacher/homework" className={chipClass(!activeClassroom)} scroll={false}>
+            All classes
+          </Link>
+          {(classrooms ?? []).map((c) => (
+            <Link key={c.id} href={`/teacher/homework?classroom=${c.id}`} className={chipClass(activeClassroom === c.id)} scroll={false}>
+              {c.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {visible.length === 0 ? (
+        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+          No homework yet. Post one above.
+        </p>
+      ) : (
+        <>
+          {toGradeTotal > 0 && (
+            <p className="text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">{toGradeTotal}</span> submission{toGradeTotal === 1 ? "" : "s"} waiting
+              for a grade. Tap a homework to open it.
+            </p>
+          )}
+          {open.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm font-semibold">Open · {open.length}</h2>
+              <div className="space-y-3">{open.map(renderHomework)}</div>
+            </section>
+          )}
+          {closed.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm font-semibold text-muted-foreground">Closed · {closed.length}</h2>
+              <div className="space-y-3">{closed.map(renderHomework)}</div>
+            </section>
+          )}
+        </>
+      )}
     </div>
   );
 }

@@ -111,36 +111,32 @@ export async function publishResult(_prevState: ActionState, formData: FormData)
 export async function uploadTeachingNote(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const title = formData.get("title");
   const levelId = formData.get("levelId");
-  const file = formData.get("file");
+  const filePath = formData.get("filePath");
 
   if (typeof title !== "string" || !title.trim()) return { error: "Enter a title." };
-  if (!(file instanceof File) || file.size === 0) return { error: "Choose a file to upload." };
 
   const profile = await getCurrentProfile();
   if (!profile) return { error: "Not authenticated." };
+  // The browser uploaded the file to the teacher's own folder (lib/storage/browser-upload).
+  if (typeof filePath !== "string" || !filePath.startsWith(`${profile.id}/`) || filePath.includes("..")) {
+    return { error: "Choose a file to upload." };
+  }
   const supabase = await createClient();
-
-  const path = `${profile.id}/${Date.now()}-${file.name}`;
-  const { error: uploadError } = await supabase.storage
-    .from("teaching-notes")
-    .upload(path, file, { contentType: file.type });
-  if (uploadError) return { error: "Could not upload file." };
 
   const { error } = await supabase.from("teaching_notes").insert({
     title: title.trim(),
-    file_url: path,
+    file_url: filePath,
     level_id: typeof levelId === "string" && levelId ? levelId : null,
     uploaded_by: profile.id,
   });
 
-  if (error) return { error: "Could not save note metadata." };
+  if (error) {
+    await createAdminClient().storage.from("teaching-notes").remove([filePath]);
+    return { error: "Could not save the note." };
+  }
 
   revalidatePath("/teacher/academics");
 }
-
-// Deletes below go through the teacher's own RLS-bound client, so a teacher
-// can only remove exams/results in their own classrooms and their own
-// progress reports. `.select()` confirms a row was actually deleted.
 
 export async function deleteExam(examId: string): Promise<DeleteResult> {
   const supabase = await createClient();

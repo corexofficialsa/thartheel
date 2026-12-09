@@ -11,3 +11,21 @@ export async function createSignedUrl(bucket: string, path: string, expiresInSec
   if (error || !data) return null;
   return data.signedUrl;
 }
+
+// Many paths in one request (a page full of recordings used to make one call
+// per file). Returns path → URL; a path that can't be signed maps to null.
+export async function createSignedUrls(
+  bucket: string,
+  paths: string[],
+  expiresInSeconds = 3600
+): Promise<Map<string, string | null>> {
+  const unique = [...new Set(paths)];
+  const result = new Map<string, string | null>(unique.map((p) => [p, null]));
+  if (unique.length === 0) return result;
+  const supabase = await createClient();
+  const { data } = await supabase.storage.from(bucket).createSignedUrls(unique, expiresInSeconds);
+  for (const item of data ?? []) {
+    if (item.path && item.signedUrl && !item.error) result.set(item.path, item.signedUrl);
+  }
+  return result;
+}

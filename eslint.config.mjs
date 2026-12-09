@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design-tool skill scripts, not part of the app.
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 

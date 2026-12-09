@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { UploadVisitReportForm } from "@/components/admin/upload-visit-report-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { requireRole } from "@/lib/auth/session";
 import { createSignedUrl } from "@/lib/storage/signed-url";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/portal/page-header";
@@ -11,6 +12,7 @@ import { formatDate } from "@/lib/format-date";
 export const metadata: Metadata = { title: "Halaqa visit reports" };
 
 export default async function AdminVisitReportsPage() {
+  const profile = await requireRole("admin");
   const supabase = await createClient();
 
   const [{ data: classrooms }, { data: reports }] = await Promise.all([
@@ -39,7 +41,7 @@ export default async function AdminVisitReportsPage() {
           <CardTitle>New report</CardTitle>
         </CardHeader>
         <CardContent>
-          <UploadVisitReportForm classrooms={classrooms ?? []} />
+          <UploadVisitReportForm classrooms={classrooms ?? []} userId={profile.id} />
         </CardContent>
       </Card>
 

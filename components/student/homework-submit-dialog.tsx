@@ -17,9 +17,13 @@ export function HomeworkSubmitDialog({
   existingTextAnswer,
   existingVideoPath,
   existingAudioPath,
+  imageUrl,
+  description,
 }: {
   homeworkId: string;
   title: string;
+  imageUrl?: string | null;
+  description?: string | null;
   studentId: string;
   allowedModes: HomeworkMode[];
   existingTextAnswer?: string | null;
@@ -47,6 +51,23 @@ export function HomeworkSubmitDialog({
             {allowedModes.length > 1 ? " — any one is enough." : "."}
           </DialogDescription>
         </DialogHeader>
+        {/* The page to read from stays pinned in view while recording. */}
+        {(imageUrl || description) && (
+          <div className="sticky -top-4 z-10 -mx-4 space-y-2 border-b bg-popover/95 px-4 pb-3 pt-1 backdrop-blur">
+            {imageUrl && (
+              <a href={imageUrl} target="_blank" rel="noopener noreferrer" className="block" title="Open full size">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imageUrl}
+                  alt="Homework page"
+                  className="mx-auto max-h-[38svh] w-auto max-w-full rounded-md border object-contain"
+                />
+              </a>
+            )}
+            {description && <p className="whitespace-pre-line text-xs text-muted-foreground">{description}</p>}
+            {imageUrl && <p className="text-center text-[11px] text-muted-foreground">Tap the picture to open it full size.</p>}
+          </div>
+        )}
         <HomeworkSubmissionForm
           homeworkId={homeworkId}
           studentId={studentId}

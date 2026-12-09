@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/portal/page-header";
 import { ConfirmDeleteButton } from "@/components/common/confirm-delete-button";
 import { withdrawSubmission } from "./actions";
 import { formatDateTime } from "@/lib/format-date";
-import { createSignedUrl } from "@/lib/storage/signed-url";
+import { createSignedUrls } from "@/lib/storage/signed-url";
 import { HomeworkImage } from "@/components/homework/homework-image";
 
 export const metadata: Metadata = { title: "Homework" };
@@ -70,13 +70,9 @@ export default async function StudentHomeworkPage() {
     supabase.from("homework_resubmit_grants").select("homework_id").eq("student_id", profile.id),
   ]);
   const gradeBySubmissionId = new Map((grades ?? []).map((g) => [g.submission_id, g]));
-  const attachmentUrls = new Map<string, string | null>(
-    await Promise.all(
-      (homeworkList ?? [])
-        .map((h) => h.attachment_url)
-        .filter((p): p is string => Boolean(p))
-        .map(async (path) => [path, await createSignedUrl("homework-attachments", path)] as const)
-    )
+  const attachmentUrls = await createSignedUrls(
+    "homework-attachments",
+    (homeworkList ?? []).map((h) => h.attachment_url).filter((p): p is string => Boolean(p))
   );
   const grantedHomeworkIds = new Set((grants ?? []).map((g) => g.homework_id));
 
@@ -131,6 +127,8 @@ export default async function StudentHomeworkPage() {
                 existingTextAnswer={submission?.text_answer}
                 existingVideoPath={submission?.video_url}
                 existingAudioPath={submission?.audio_url}
+                imageUrl={hw.attachment_url ? (attachmentUrls.get(hw.attachment_url) ?? null) : null}
+                description={hw.description}
               />
               {submission && !grade && !isPastDue && (
                 <ConfirmDeleteButton
