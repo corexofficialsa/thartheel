@@ -44,6 +44,9 @@ function AllowResubmitButton({
   );
 }
 
+// preload="none": nothing downloads until the teacher presses play. Browser
+// recordings often carry no duration, so "metadata" made phones download the
+// whole file for every submission on every page view (Supabase egress).
 // Signed URLs come from storage RLS; if one can't be made, say so rather than
 // rendering nothing (an empty card read as "the student sent nothing").
 function SubmissionMedia({ kind, url }: { kind: "video" | "audio"; url: string | null }) {
@@ -57,9 +60,9 @@ function SubmissionMedia({ kind, url }: { kind: "video" | "audio"; url: string |
   return (
     <div className="w-full space-y-1 sm:w-auto">
       {kind === "video" ? (
-        <video src={url} controls playsInline preload="metadata" className="max-h-72 w-full rounded-md bg-black sm:w-96" />
+        <video src={url} controls playsInline preload="none" className="max-h-72 w-full rounded-md bg-black sm:w-96" />
       ) : (
-        <audio src={url} controls preload="metadata" className="w-full sm:w-80" />
+        <audio src={url} controls preload="none" className="w-full sm:w-80" />
       )}
       <a
         href={url}

@@ -123,7 +123,7 @@ export default async function StudentRegistrationsPage() {
                               <span className="text-xs text-muted-foreground">
                                 {(recitation.ayah_id && ayahReferenceById.get(recitation.ayah_id)) ?? ""}
                               </span>
-                              <audio src={signedAudioUrl} controls className="h-8 w-48" />
+                              <audio src={signedAudioUrl} controls preload="none" className="h-8 w-48" />
                             </div>
                           ) : (
                             <span className="text-muted-foreground">—</span>
