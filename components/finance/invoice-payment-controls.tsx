@@ -38,9 +38,13 @@ export function InvoicePaymentControls({
     const formData = new FormData();
     formData.set("invoiceId", invoiceId);
     startTransition(async () => {
-      await markFeePaid(formData);
-      toast.success("Payment recorded.");
+      const result = await markFeePaid(undefined, formData);
       setMode(null);
+      if (result?.error) {
+        toast.error(result.error);
+        return;
+      }
+      toast.success("Payment recorded.");
     });
   }
 

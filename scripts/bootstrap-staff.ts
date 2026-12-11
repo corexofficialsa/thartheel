@@ -1,10 +1,10 @@
-// Board and finance accounts have no public registration form by design
+// Board, finance and finance-audit accounts have no public registration form by design
 // (see README) — they're created directly with the service-role client,
 // active immediately, the same way scripts/bootstrap-admin.ts creates the
 // first admin.
 //
 // Usage:
-//   STAFF_ROLE="board" STAFF_NAME="Jane Doe" STAFF_EMAIL="jane@example.com" STAFF_PASSWORD="..." \
+//   STAFF_ROLE="board" (or "finance", "finance_audit") STAFF_NAME="Jane Doe" STAFF_EMAIL="jane@example.com" STAFF_PASSWORD="..." \
 //     npm run bootstrap:staff
 import { createClient } from "@supabase/supabase-js";
 import type { Database, UserRole } from "../lib/supabase/types";
@@ -22,13 +22,13 @@ async function main() {
   const email = process.env.STAFF_EMAIL;
   const password = process.env.STAFF_PASSWORD;
 
-  if (!role || (role !== "board" && role !== "finance")) {
-    console.error('STAFF_ROLE must be "board" or "finance".');
+  if (!role || (role !== "board" && role !== "finance" && role !== "finance_audit")) {
+    console.error('STAFF_ROLE must be "board", "finance" or "finance_audit".');
     process.exit(1);
   }
   if (!name || !email || !password) {
     console.error(
-      "Usage: STAFF_ROLE=board|finance STAFF_NAME=... STAFF_EMAIL=... STAFF_PASSWORD=... npm run bootstrap:staff"
+      "Usage: STAFF_ROLE=board|finance|finance_audit STAFF_NAME=... STAFF_EMAIL=... STAFF_PASSWORD=... npm run bootstrap:staff"
     );
     process.exit(1);
   }

@@ -25,12 +25,7 @@ export async function approveRegistration(_prevState: ActionState, formData: For
   if (fetchError || !profile) return { error: "Registration not found." };
 
   const { error } = await supabase.rpc("approve_profile", { p_profile_id: profileId });
-  if (error) {
-    if (error.message.includes("payment_not_confirmed")) {
-      return { error: "Finance hasn't confirmed this student's registration payment yet." };
-    }
-    return { error: "Could not approve this registration." };
-  }
+  if (error) return { error: "Could not approve this registration." };
 
   const approvedParams = { name: profile.name, role: profile.role, portalUrl: `${PORTAL_URL}/login` };
   await Promise.all([

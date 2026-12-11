@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { AddRecordForm } from "@/components/finance/add-record-form";
-import { CreateInvoiceForm } from "@/components/finance/create-invoice-form";
 import { DeleteRecordButton } from "@/components/finance/delete-record-button";
-import { DownloadInvoiceButton } from "@/components/finance/download-invoice-button";
-import { InvoicePaymentControls } from "@/components/finance/invoice-payment-controls";
+import { EnteredBySelector } from "@/components/finance/entered-by-selector";
+import { FeesSection } from "@/components/finance/fees-section";
 import { SetBudgetForm } from "@/components/finance/set-budget-form";
 import { SetSalaryForm } from "@/components/finance/set-salary-form";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { requireRole } from "@/lib/auth/session";
+import { ENTERED_BY_COOKIE, isEnteredBy } from "@/lib/finance/journal";
 import { createClient } from "@/lib/supabase/server";
-import { deleteBudget, deleteFeeInvoice, deleteFinanceRecord, deleteSalaryAllocation } from "./actions";
+import { deleteBudget, deleteFinanceRecord, deleteSalaryAllocation } from "./actions";
 import { PageHeader } from "@/components/portal/page-header";
 import { PrintButton } from "@/components/finance/print-button";
 import { PrintHeader } from "@/components/finance/print-header";
-import { RegistrationFeeForm } from "@/components/finance/registration-fee-form";
-import { getRegistrationFee } from "@/lib/finance/settings";
 import { formatDate } from "@/lib/format-date";
 
 export const metadata: Metadata = { title: "Finance" };
@@ -27,56 +27,43 @@ const SALARY_CATEGORY_LABEL = {
   tech_maintenance: "Tech maintenance",
 } as const;
 
-function invoiceStatus(invoice: { status: string; amount: number; amount_paid: number }) {
-  if (invoice.status === "paid") return { label: "paid", variant: "default" as const };
-  if (invoice.amount_paid > 0) return { label: "partial", variant: "outline" as const };
-  return { label: invoice.status, variant: "secondary" as const };
-}
+const sar = (n: number) => `${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SAR`;
+const LEDGER_ROWS = 300;
 
 export default async function FinanceLedgerPage() {
+  await requireRole("finance");
   const supabase = await createClient();
+  const enteredByCookie = (await cookies()).get(ENTERED_BY_COOKIE)?.value;
+  const enteredBy = isEnteredBy(enteredByCookie) ? enteredByCookie : null;
 
-  // Single round of parallel queries — none of these depend on each other's
-  // results, so there's no reason to split them across sequential batches.
-  const [
-    { data: records },
-    { data: activeStudents },
-    { data: allStudents },
-    { data: staff },
-    { data: invoices },
-    { data: budgets },
-    { data: allocations },
-  ] = await Promise.all([
-    supabase.from("finance_records").select("id, type, category, amount, description, date").order("date", { ascending: false }).limit(30),
-    supabase.from("profiles").select("id, name").eq("role", "student").eq("status", "active"),
-    // Registration-fee invoices belong to still-pending students, so the
-    // invoice table's name lookup needs to cover them too, not just active ones.
-    supabase.from("profiles").select("id, name").eq("role", "student"),
-    supabase.from("profiles").select("id, name, role").in("role", ["teacher", "admin"]).eq("status", "active"),
-    supabase
-      .from("fee_invoices")
-      .select("id, student_id, period, amount, amount_paid, status, paid_at")
-      .order("period", { ascending: false }),
-    supabase.from("budgets").select("id, period, category, limit_amount"),
-    supabase
-      .from("salary_allocations")
-      .select("id, profile_id, role, category, payee, amount, period")
-      .order("period", { ascending: false }),
-  ]);
-  const students = activeStudents;
-  const studentNameById = new Map((allStudents ?? []).map((s) => [s.id, s.name]));
+  const [{ data: records }, { data: totalsRows }, { data: staff }, { data: budgets }, { data: allocations }] =
+    await Promise.all([
+      supabase
+        .from("finance_records")
+        .select("id, type, category, amount, description, date, reference, entered_by, source")
+        .order("date", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(LEDGER_ROWS),
+      // Totals cover the whole ledger, not just the rows listed.
+      supabase.from("finance_records").select("type, amount"),
+      supabase.from("profiles").select("id, name, role").in("role", ["teacher", "admin"]).eq("status", "active"),
+      supabase.from("budgets").select("id, period, category, limit_amount"),
+      supabase
+        .from("salary_allocations")
+        .select("id, profile_id, role, category, payee, amount, period")
+        .order("period", { ascending: false }),
+    ]);
 
-  const registrationFee = await getRegistrationFee();
-  const admissionInvoices = (invoices ?? []).filter((invoice) => invoice.period === "registration");
+  const totalCredit = (totalsRows ?? []).filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount), 0);
+  const totalDebit = (totalsRows ?? []).filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount), 0);
+  const balance = totalCredit - totalDebit;
 
   const spentByPeriodCategory = new Map<string, number>();
   for (const record of records ?? []) {
     if (record.type !== "expense") continue;
-    const period = record.date.slice(0, 7);
-    const key = `${period}:${record.category}`;
-    spentByPeriodCategory.set(key, (spentByPeriodCategory.get(key) ?? 0) + record.amount);
+    const key = `${record.date.slice(0, 7)}:${record.category}`;
+    spentByPeriodCategory.set(key, (spentByPeriodCategory.get(key) ?? 0) + Number(record.amount));
   }
-
   const staffNameById = new Map((staff ?? []).map((s) => [s.id, s.name]));
 
   return (
@@ -84,208 +71,119 @@ export default async function FinanceLedgerPage() {
       <PrintHeader title="Finance — ledger" />
       <PageHeader
         title="Finance"
-        description="Ledger, fees, budgets, and salary allocations. Print shows the tab you're on."
+        description="Ledger, fees, budgets and salaries. Print shows the tab you're on."
         actions={<PrintButton />}
         className="print:hidden"
       />
+      <EnteredBySelector current={enteredBy} />
 
       <Tabs defaultValue="ledger">
         <TabsList>
           <TabsTrigger value="ledger">Ledger</TabsTrigger>
-          <TabsTrigger value="admission">Registration</TabsTrigger>
           <TabsTrigger value="fees">Fees</TabsTrigger>
           <TabsTrigger value="budgets">Budgets</TabsTrigger>
           <TabsTrigger value="salaries">Salaries</TabsTrigger>
         </TabsList>
 
         <TabsContent value="ledger" className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Total credit (money in)</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{sar(totalCredit)}</p>
+            </div>
+            <div className="rounded-xl border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Total debit (money out)</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-destructive">{sar(totalDebit)}</p>
+            </div>
+            <div className="rounded-xl border bg-card p-4">
+              <p className="text-xs text-muted-foreground">Balance</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums">{sar(balance)}</p>
+            </div>
+          </div>
+
           <Card className="print:hidden">
             <CardHeader>
-              <CardTitle>Add expense / income</CardTitle>
+              <CardTitle>Add journal entry</CardTitle>
             </CardHeader>
             <CardContent>
               <AddRecordForm />
             </CardContent>
           </Card>
+
           <Card>
             <CardHeader>
-              <CardTitle>Recent records</CardTitle>
+              <CardTitle>Ledger</CardTitle>
             </CardHeader>
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Date</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>Reference</TableHead>
                   <TableHead>Category</TableHead>
                   <TableHead>Description</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
+                  <TableHead>Entered by</TableHead>
+                  <TableHead className="text-right">Debit</TableHead>
+                  <TableHead className="text-right">Credit</TableHead>
+                  <TableHead className="text-right print:hidden">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {(records ?? []).map((record) => (
-                  <TableRow key={record.id}>
-                    <TableCell>{formatDate(record.date)}</TableCell>
-                    <TableCell className="capitalize">{record.type}</TableCell>
-                    <TableCell>{record.category}</TableCell>
-                    <TableCell>{record.description ?? "—"}</TableCell>
-                    <TableCell className="text-right">{record.amount.toFixed(2)} SAR</TableCell>
-                    <TableCell className="text-right">
-                      <DeleteRecordButton
-                        action={deleteFinanceRecord}
-                        fieldName="recordId"
-                        fieldValue={record.id}
-                        itemLabel={`This ${record.type} record (${record.category})`}
-                      />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="admission" className="space-y-4">
-          <Card className="print:hidden">
-            <CardHeader>
-              <CardTitle>Registration fee</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <RegistrationFeeForm currentFee={registrationFee} />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Registration fees</CardTitle>
-            </CardHeader>
-            <p className="px-6 pb-4 text-sm text-muted-foreground">
-              New student registrations awaiting the registration fee payment. Admin can&apos;t approve a registration
-              until it&apos;s marked paid here.
-            </p>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Student</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Paid</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {admissionInvoices.length === 0 && (
+                {(records ?? []).length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
-                      No admission fees pending.
+                    <TableCell colSpan={8} className="text-center text-muted-foreground">
+                      No entries yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {admissionInvoices.map((invoice) => (
-                  <TableRow key={invoice.id}>
-                    <TableCell>{studentNameById.get(invoice.student_id) ?? "Student"}</TableCell>
-                    <TableCell>{invoice.amount.toFixed(2)} SAR</TableCell>
-                    <TableCell>{invoice.amount_paid.toFixed(2)} SAR</TableCell>
+                {(records ?? []).map((record) => (
+                  <TableRow key={record.id}>
+                    <TableCell className="whitespace-nowrap">{formatDate(record.date)}</TableCell>
+                    <TableCell className="whitespace-nowrap font-mono text-xs">{record.reference}</TableCell>
                     <TableCell>
-                      <Badge variant={invoiceStatus(invoice).variant}>{invoiceStatus(invoice).label}</Badge>
+                      {record.category}
+                      {record.source !== "manual" && (
+                        <Badge variant="outline" className="ml-1.5 align-middle text-[10px]">
+                          {record.source === "salary" ? "from Salaries" : "from Fees"}
+                        </Badge>
+                      )}
                     </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        {invoice.status === "paid" && (
-                          <DownloadInvoiceButton
-                            invoiceId={invoice.id}
-                            studentName={studentNameById.get(invoice.student_id) ?? "Student"}
-                            period={invoice.period}
-                            amount={invoice.amount}
-                            paidAt={invoice.paid_at}
-                          />
-                        )}
-                        <InvoicePaymentControls
-                          invoiceId={invoice.id}
-                          amount={invoice.amount}
-                          amountPaid={invoice.amount_paid}
-                          isPaid={invoice.status === "paid"}
-                        />
+                    <TableCell className="max-w-64 truncate">{record.description ?? "—"}</TableCell>
+                    <TableCell>{record.entered_by ?? "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {record.type === "expense" ? sar(Number(record.amount)) : ""}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {record.type === "income" ? sar(Number(record.amount)) : ""}
+                    </TableCell>
+                    <TableCell className="text-right print:hidden">
+                      {record.source === "manual" ? (
                         <DeleteRecordButton
-                          action={deleteFeeInvoice}
-                          fieldName="invoiceId"
-                          fieldValue={invoice.id}
-                          itemLabel={`This registration fee invoice for ${studentNameById.get(invoice.student_id) ?? "this student"}`}
+                          action={deleteFinanceRecord}
+                          fieldName="recordId"
+                          fieldValue={record.id}
+                          itemLabel={`Journal ${record.reference} (${record.category})`}
                         />
-                      </div>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          {record.source === "salary" ? "Edit in Salaries" : "Auto"}
+                        </span>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
+            {(records ?? []).length === LEDGER_ROWS && (
+              <p className="px-6 py-3 text-xs text-muted-foreground">
+                Showing the latest {LEDGER_ROWS} entries. Totals above include every entry.
+              </p>
+            )}
           </Card>
         </TabsContent>
 
-        <TabsContent value="fees" className="space-y-4">
-          <Card className="print:hidden">
-            <CardHeader>
-              <CardTitle>Create fee invoice</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CreateInvoiceForm students={students ?? []} />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Invoices</CardTitle>
-            </CardHeader>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Student</TableHead>
-                  <TableHead>Period</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Paid</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(invoices ?? []).map((invoice) => (
-                  <TableRow key={invoice.id}>
-                    <TableCell>{studentNameById.get(invoice.student_id) ?? "Student"}</TableCell>
-                    <TableCell>{invoice.period}</TableCell>
-                    <TableCell>{invoice.amount.toFixed(2)} SAR</TableCell>
-                    <TableCell>{invoice.amount_paid.toFixed(2)} SAR</TableCell>
-                    <TableCell>
-                      <Badge variant={invoiceStatus(invoice).variant}>{invoiceStatus(invoice).label}</Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        {invoice.status === "paid" && (
-                          <DownloadInvoiceButton
-                            invoiceId={invoice.id}
-                            studentName={studentNameById.get(invoice.student_id) ?? "Student"}
-                            period={invoice.period}
-                            amount={invoice.amount}
-                            paidAt={invoice.paid_at}
-                          />
-                        )}
-                        <InvoicePaymentControls
-                          invoiceId={invoice.id}
-                          amount={invoice.amount}
-                          amountPaid={invoice.amount_paid}
-                          isPaid={invoice.status === "paid"}
-                        />
-                        <DeleteRecordButton
-                          action={deleteFeeInvoice}
-                          fieldName="invoiceId"
-                          fieldValue={invoice.id}
-                          itemLabel={`This fee invoice for ${studentNameById.get(invoice.student_id) ?? "this student"}`}
-                        />
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
+        <TabsContent value="fees">
+          <FeesSection />
         </TabsContent>
-
         <TabsContent value="budgets" className="space-y-4">
           <Card className="print:hidden">
             <CardHeader>
@@ -318,8 +216,8 @@ export default async function FinanceLedgerPage() {
                     <TableRow key={budget.id}>
                       <TableCell>{budget.period}</TableCell>
                       <TableCell>{budget.category}</TableCell>
-                      <TableCell>{budget.limit_amount.toFixed(2)} SAR</TableCell>
-                      <TableCell>{spent.toFixed(2)} SAR</TableCell>
+                      <TableCell>{sar(Number(budget.limit_amount))}</TableCell>
+                      <TableCell>{sar(spent)}</TableCell>
                       <TableCell>
                         <Badge variant={overBudget ? "destructive" : "default"}>
                           {overBudget ? "Over budget" : "On track"}
@@ -345,6 +243,7 @@ export default async function FinanceLedgerPage() {
           <Card className="print:hidden">
             <CardHeader>
               <CardTitle>Set salary allocation</CardTitle>
+              <p className="text-sm text-muted-foreground">Each allocation is added to the ledger as a debit automatically.</p>
             </CardHeader>
             <CardContent>
               <SetSalaryForm people={(staff ?? []) as { id: string; name: string; role: "teacher" | "admin" }[]} />

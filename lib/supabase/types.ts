@@ -3,7 +3,7 @@
 // instance, `supabase gen types typescript` can regenerate it from the
 // live schema instead.
 
-export type UserRole = "student" | "teacher" | "board" | "finance" | "admin";
+export type UserRole = "student" | "teacher" | "board" | "finance" | "finance_audit" | "admin";
 export type ProfileStatus = "pending" | "active" | "rejected" | "removed";
 export type HomeworkMode = "text" | "audio" | "video";
 export type SkillLevel = "beginner" | "intermediate" | "advanced";
@@ -399,6 +399,10 @@ export type Database = {
           date: string;
           created_by: string | null;
           created_at: string;
+          reference: string;
+          entered_by: string | null;
+          source: "manual" | "fee_payment" | "salary";
+          source_id: string | null;
         };
         Insert: {
           id?: string;
@@ -408,8 +412,11 @@ export type Database = {
           description?: string | null;
           date: string;
           created_by?: string | null;
+          entered_by?: string | null;
+          source?: "manual" | "fee_payment" | "salary";
+          source_id?: string | null;
         };
-        Update: never;
+        Update: Partial<Omit<Database["public"]["Tables"]["finance_records"]["Insert"], "source" | "source_id">>;
         Relationships: [];
       };
       fee_invoices: {

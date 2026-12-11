@@ -15,12 +15,17 @@ type Item = { id: string; category: string; description: string | null; amount: 
 // item listed underneath. Shared by the finance and board portals.
 export async function FinancialSummary({ period, basePath }: { period: Period; basePath: string }) {
   const supabase = await createClient();
-  const { data: records } = await supabase
-    .from("finance_records")
-    .select("id, type, category, amount, description, date")
-    .gte("date", period.startDate)
-    .lte("date", period.endDate)
-    .order("date", { ascending: true });
+  const [{ data: records }, { data: unpaid }] = await Promise.all([
+    supabase
+      .from("finance_records")
+      .select("id, type, category, amount, description, date")
+      .gte("date", period.startDate)
+      .lte("date", period.endDate)
+      .order("date", { ascending: true }),
+    // Amount receivable: everything billed and not yet paid, as of today.
+    supabase.from("fee_invoices").select("amount, amount_paid").neq("status", "paid"),
+  ]);
+  const receivable = (unpaid ?? []).reduce((s, i) => s + Math.max(Number(i.amount) - Number(i.amount_paid), 0), 0);
 
   const income = (records ?? []).filter((r) => r.type === "income");
   const expense = (records ?? []).filter((r) => r.type === "expense");
@@ -70,7 +75,7 @@ export async function FinancialSummary({ period, basePath }: { period: Period; b
         </div>
       </form>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Total label="Income" value={sar(totalIncome)} tone="success" />
         <Total label="Expense" value={sar(totalExpense)} tone="destructive" />
         <Total
@@ -78,6 +83,12 @@ export async function FinancialSummary({ period, basePath }: { period: Period; b
           value={`${balance < 0 ? "−" : ""}${sar(Math.abs(balance))}`}
           tone={balance < 0 ? "destructive" : "default"}
           note={balance < 0 ? "Spent more than received" : undefined}
+        />
+        <Total
+          label="Outstanding / receivable"
+          value={sar(receivable)}
+          tone="default"
+          note={`Unpaid fees as of today, across ${(unpaid ?? []).length} invoice${(unpaid ?? []).length === 1 ? "" : "s"}`}
         />
       </div>
 

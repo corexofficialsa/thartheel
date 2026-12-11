@@ -135,8 +135,6 @@ export default async function StudentRegistrationsPage() {
                         <TableCell>
                           <RegistrationRowActions
                             profileId={row.id}
-                            approveDisabled={!isPaid}
-                            approveDisabledReason={!isPaid ? "Awaiting payment from finance" : undefined}
                           />
                         </TableCell>
                       </TableRow>

@@ -53,6 +53,7 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { href: "/admin/classrooms", label: "Classrooms", icon: BookOpen, primary: true },
     { href: "/admin/registrations/student", label: "Student Reg", icon: UserPlus, primary: true },
     { href: "/admin/registrations/teacher", label: "Teacher Reg", icon: UserCog },
+    { href: "/admin/fees", label: "Fees", icon: Wallet },
     { href: "/admin/messages", label: "Messages", icon: MessageSquare },
   ],
   board: [
@@ -69,6 +70,7 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { href: "/finance/ledger", label: "Finance", icon: Wallet },
     { href: "/finance/summary", label: "Summary", icon: FileText },
   ],
+  finance_audit: [{ href: "/finance_audit", label: "Summary", icon: FileText }],
 };
 
 export function getNavItems(role: UserRole): NavItem[] {
@@ -92,4 +94,5 @@ export const ROLE_LABEL: Record<UserRole, string> = {
   admin: "Admin",
   board: "Board Committee",
   finance: "Finance",
+  finance_audit: "Finance Audit",
 };
