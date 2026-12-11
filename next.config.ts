@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Secret-link financial summary: never cached by browsers or proxies.
+      { source: "/summary/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       // The service worker must update promptly when it changes.
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
     ];

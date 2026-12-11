@@ -499,6 +499,12 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      summary_share_links: {
+        Row: { id: string; token: string; created_by: string | null; created_at: string; revoked_at: string | null };
+        Insert: { id?: string; token: string; created_by?: string | null; revoked_at?: string | null };
+        Update: { revoked_at?: string | null };
+        Relationships: [];
+      };
       academy_settings: {
         Row: { id: number; registration_fee: number; updated_at: string; updated_by: string | null };
         Insert: never;

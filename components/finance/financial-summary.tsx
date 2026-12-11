@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PERIOD_PRESETS, type Period } from "@/lib/finance/period";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
@@ -13,8 +14,18 @@ type Item = { id: string; category: string; description: string | null; amount: 
 
 // Income, expense and balance for a period, then every income and expense
 // item listed underneath. Shared by the finance and board portals.
-export async function FinancialSummary({ period, basePath }: { period: Period; basePath: string }) {
-  const supabase = await createClient();
+// serviceAccess: the no-login share link (/summary/<token>) has no signed-in
+// user, so it reads with the service role after the page has checked the token.
+export async function FinancialSummary({
+  period,
+  basePath,
+  serviceAccess = false,
+}: {
+  period: Period;
+  basePath: string;
+  serviceAccess?: boolean;
+}) {
+  const supabase = serviceAccess ? createAdminClient() : await createClient();
   const [{ data: records }, { data: unpaid }] = await Promise.all([
     supabase
       .from("finance_records")
