@@ -36,7 +36,7 @@ export function AddRecordForm() {
       <Input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount (SAR)" required />
       <Input name="date" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} />
       <Input name="description" placeholder="Description (optional)" maxLength={500} />
-      <p className="text-xs text-muted-foreground sm:col-span-5">A reference number (JV-…) is added automatically.</p>
+      <p className="text-xs text-muted-foreground sm:col-span-5">A reference number (MQ-…) is added automatically.</p>
       {state?.error && <p className="text-sm text-destructive sm:col-span-5">{state.error}</p>}
       <div className="sm:col-span-5">
         <Button type="submit" disabled={isPending}>
