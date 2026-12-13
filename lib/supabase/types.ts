@@ -485,6 +485,7 @@ export type Database = {
           payee: string | null;
           amount: number;
           period: string;
+          paid_on: string | null;
           created_at: string;
         };
         Insert: {
@@ -495,6 +496,7 @@ export type Database = {
           payee?: string | null;
           amount: number;
           period: string;
+          paid_on?: string | null;
         };
         Update: never;
         Relationships: [];

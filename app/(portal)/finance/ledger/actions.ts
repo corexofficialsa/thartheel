@@ -252,12 +252,14 @@ export async function setSalaryAllocation(_prevState: ActionState, formData: For
   const payee = formData.get("payee");
   const period = formData.get("period");
   const amountValue = Number(formData.get("amount"));
+  const paidOn = formData.get("paidOn");
 
   if (category !== "staff" && category !== "tech_support" && category !== "tech_maintenance") {
     return { error: "Select a type." };
   }
   if (typeof period !== "string" || !period.trim()) return { error: "Enter a period, e.g. 2026-07." };
   if (!Number.isFinite(amountValue) || amountValue <= 0) return { error: "Enter a valid amount." };
+  if (typeof paidOn !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(paidOn)) return { error: "Select the date paid." };
 
   const profile = await getCurrentProfile();
   if (!profile) return { error: "Not authenticated." };
@@ -278,7 +280,7 @@ export async function setSalaryAllocation(_prevState: ActionState, formData: For
     const { data: saved, error } = await supabase
       .from("salary_allocations")
       .upsert(
-        { profile_id: profileId, role: person.role, category, period: period.trim(), amount: amountValue },
+        { profile_id: profileId, role: person.role, category, period: period.trim(), amount: amountValue, paid_on: paidOn },
         { onConflict: "profile_id,period" }
       )
       .select("id")
@@ -291,7 +293,7 @@ export async function setSalaryAllocation(_prevState: ActionState, formData: For
     if (typeof payee !== "string" || !payee.trim()) return { error: "Enter who is being paid." };
     const { data: saved, error } = await supabase
       .from("salary_allocations")
-      .insert({ category, payee: payee.trim(), period: period.trim(), amount: amountValue })
+      .insert({ category, payee: payee.trim(), period: period.trim(), amount: amountValue, paid_on: paidOn })
       .select("id")
       .single();
     if (error || !saved) return { error: "Could not save allocation." };
@@ -306,7 +308,7 @@ export async function setSalaryAllocation(_prevState: ActionState, formData: For
     category: SALARY_LEDGER_CATEGORY[category],
     amount: amountValue,
     description: `${payeeLabel} — ${period.trim()}`,
-    date: /^\d{4}-\d{2}$/.test(period.trim()) ? `${period.trim()}-01` : new Date().toISOString().slice(0, 10),
+    date: paidOn,
     entered_by: enteredBy,
   };
   const { data: existing } = await supabase

@@ -50,7 +50,7 @@ export default async function FinanceLedgerPage() {
       supabase.from("budgets").select("id, period, category, limit_amount"),
       supabase
         .from("salary_allocations")
-        .select("id, profile_id, role, category, payee, amount, period")
+        .select("id, profile_id, role, category, payee, amount, period, paid_on")
         .order("period", { ascending: false }),
     ]);
 
@@ -259,6 +259,7 @@ export default async function FinanceLedgerPage() {
                   <TableHead>Paid to</TableHead>
                   <TableHead>Type</TableHead>
                   <TableHead>Period</TableHead>
+                  <TableHead>Date</TableHead>
                   <TableHead className="text-right">Amount</TableHead>
                   <TableHead className="text-right">Action</TableHead>
                 </TableRow>
@@ -278,6 +279,7 @@ export default async function FinanceLedgerPage() {
                       <TableCell>{payeeName}</TableCell>
                       <TableCell>{typeLabel}</TableCell>
                       <TableCell>{allocation.period}</TableCell>
+                      <TableCell className="whitespace-nowrap">{allocation.paid_on ? formatDate(allocation.paid_on) : "—"}</TableCell>
                       <TableCell className="text-right">{allocation.amount.toFixed(2)} SAR</TableCell>
                       <TableCell className="text-right">
                         <DeleteRecordButton

@@ -15,7 +15,7 @@ export function SetSalaryForm({ people }: { people: Person[] }) {
   const [category, setCategory] = useState<Category>("staff");
 
   return (
-    <form action={formAction} className="grid gap-3 sm:grid-cols-4">
+    <form action={formAction} className="grid gap-3 sm:grid-cols-5">
       <Select name="category" required value={category} onValueChange={(value) => setCategory(value as Category)}>
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Type" />
@@ -43,9 +43,17 @@ export function SetSalaryForm({ people }: { people: Person[] }) {
         <Input name="payee" placeholder="Paid to (person or company)" required />
       )}
       <Input name="period" placeholder="Period, e.g. 2026-07" required />
-      <Input name="amount" type="number" step="0.01" placeholder="Amount (SAR)" required />
-      {state?.error && <p className="text-sm text-destructive sm:col-span-4">{state.error}</p>}
-      <div className="sm:col-span-4">
+      <Input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount (SAR)" required />
+      <Input
+        name="paidOn"
+        type="date"
+        aria-label="Date paid"
+        title="Date paid"
+        required
+        defaultValue={new Date().toISOString().slice(0, 10)}
+      />
+      {state?.error && <p className="text-sm text-destructive sm:col-span-5">{state.error}</p>}
+      <div className="sm:col-span-5">
         <Button type="submit" disabled={isPending}>
           {isPending ? "Saving..." : "Set allocation"}
         </Button>
