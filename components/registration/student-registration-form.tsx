@@ -320,7 +320,7 @@ export function StudentRegistrationForm({
           <label
             className={cn(
               "flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-3 text-sm transition-colors",
-              fields.termsAccepted ? "border-primary/40" : "hover:border-brass/50",
+              fields.termsAccepted ? "border-primary/40" : "hover:border-highlight/50",
               errors.termsAccepted && "border-destructive"
             )}
           >
@@ -480,7 +480,7 @@ function ChoiceCard({
         "relative flex items-start gap-3 rounded-xl border bg-card px-3.5 py-3 text-sm transition-[border-color,box-shadow]",
         disabled
           ? "cursor-not-allowed opacity-55"
-          : "cursor-pointer hover:border-brass/50 has-focus-visible:ring-3 has-focus-visible:ring-ring",
+          : "cursor-pointer hover:border-highlight/50 has-focus-visible:ring-3 has-focus-visible:ring-ring",
         checked && "border-primary shadow-soft ring-1 ring-primary"
       )}
     >

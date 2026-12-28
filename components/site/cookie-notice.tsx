@@ -67,7 +67,7 @@ export function CookieNotice() {
         inPortal ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6" : "bottom-[calc(0.5rem+env(safe-area-inset-bottom))] md:bottom-6"
       )}
     >
-      <Cookie className="hidden size-5 shrink-0 text-brass md:block" />
+      <Cookie className="hidden size-5 shrink-0 text-highlight md:block" />
       <p className="min-w-0 flex-1 text-xs leading-snug text-muted-foreground md:text-sm">
         Only essential cookies — no ads or tracking.{" "}
         <Link href="/privacy" className="text-primary underline underline-offset-4">

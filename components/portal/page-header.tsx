@@ -21,7 +21,7 @@ export function PageHeader({
       <div className="min-w-0">
         {eyebrow && (
           <p className="mb-2 flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            <span aria-hidden className="h-px w-5 bg-brass" />
+            <span aria-hidden className="h-px w-5 bg-highlight" />
             {eyebrow}
           </p>
         )}

@@ -55,7 +55,7 @@ export function AppSidebar({ role, unread }: { role: UserRole; unread: UnreadCou
                       className={cn(
                         "relative h-9 gap-3 rounded-lg px-3 text-[0.9rem] text-sidebar-foreground/75 hover:text-sidebar-foreground",
                         "data-active:bg-card data-active:font-medium data-active:text-sidebar-foreground data-active:shadow-soft",
-                        "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brass before:opacity-0 before:transition-opacity data-active:before:opacity-100"
+                        "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full before:bg-highlight before:opacity-0 before:transition-opacity data-active:before:opacity-100"
                       )}
                     >
                       <item.icon />

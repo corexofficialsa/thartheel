@@ -7,9 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-jost), var(--font-anek), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --font-heading: var(--font-heading);
+  --font-heading: var(--font-jost), var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --color-highlight: var(--highlight);
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-light-blue: var(--light-blue);
+  --color-pale-blue: var(--pale-blue);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -28,7 +33,6 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
-  --color-brass: var(--brass);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -50,82 +54,91 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* "Ink & brass": warm paper neutrals (one gray family, hue ~80), the brand's
-   deep ink navy as the only strong color, and a muted brass accent used
-   sparingly for emphasis (active nav, highlights). */
+/* Mirqath brand palette (Brand Guide): blues and white only.
+   Navy #01294F  - logo, headings, dark backgrounds
+   Blue #1767B3  - small titles, icons, strong accents
+   Light #A9D2F5 - small text and accents on navy
+   Pale #E3EEFA  - soft section backgrounds
+   White         - the main page colour
+   Greys are navy tints so every neutral stays in the same blue family.
+   Red/green are kept only for status (errors, paid/unpaid). */
 :root {
-  --background: oklch(0.982 0.006 85);
-  --foreground: oklch(0.24 0.02 265);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.24 0.02 265);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.24 0.02 265);
-  --primary: oklch(0.34 0.085 262);
-  --primary-foreground: oklch(0.98 0.006 85);
-  --secondary: oklch(0.955 0.008 85);
-  --secondary-foreground: oklch(0.3 0.03 265);
-  --muted: oklch(0.955 0.008 85);
-  --muted-foreground: oklch(0.52 0.015 75);
-  --accent: oklch(0.93 0.035 85);
-  --accent-foreground: oklch(0.36 0.06 70);
-  --brass: oklch(0.7 0.1 78);
+  --navy: #01294f;
+  --blue: #1767b3;
+  --light-blue: #a9d2f5;
+  --pale-blue: #e3eefa;
+  --background: #ffffff;
+  --foreground: #01294f;
+  --card: #ffffff;
+  --card-foreground: #01294f;
+  --popover: #ffffff;
+  --popover-foreground: #01294f;
+  --primary: #01294f;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eefa;
+  --secondary-foreground: #01294f;
+  --muted: #eef4fb;
+  --muted-foreground: #4b6584;
+  --accent: #e3eefa;
+  --accent-foreground: #1767b3;
+  --highlight: #1767b3;
   --destructive: oklch(0.56 0.19 27);
   --success: oklch(0.55 0.11 155);
-  --border: oklch(0.905 0.01 85);
-  --input: oklch(0.88 0.012 85);
-  --ring: oklch(0.34 0.085 262 / 45%);
-  --chart-1: oklch(0.34 0.085 262);
-  --chart-2: oklch(0.7 0.1 78);
-  --chart-3: oklch(0.55 0.06 200);
-  --chart-4: oklch(0.6 0.09 40);
-  --chart-5: oklch(0.5 0.015 75);
+  --border: #d6e4f3;
+  --input: #c9dbef;
+  --ring: rgb(23 103 179 / 45%);
+  --chart-1: #01294f;
+  --chart-2: #1767b3;
+  --chart-3: #a9d2f5;
+  --chart-4: #5b93cc;
+  --chart-5: #8ba3bd;
   --radius: 0.75rem;
-  --sidebar: oklch(0.968 0.008 85);
-  --sidebar-foreground: oklch(0.3 0.02 265);
-  --sidebar-primary: oklch(0.34 0.085 262);
-  --sidebar-primary-foreground: oklch(0.98 0.006 85);
-  --sidebar-accent: oklch(0.93 0.012 85);
-  --sidebar-accent-foreground: oklch(0.24 0.02 265);
-  --sidebar-border: oklch(0.9 0.01 85);
-  --sidebar-ring: oklch(0.34 0.085 262 / 45%);
-  --shadow-color: 40 30% 30%;
+  --sidebar: #f4f8fd;
+  --sidebar-foreground: #01294f;
+  --sidebar-primary: #01294f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3eefa;
+  --sidebar-accent-foreground: #01294f;
+  --sidebar-border: #dce8f5;
+  --sidebar-ring: rgb(23 103 179 / 45%);
+  --shadow-color: 210 98% 16%;
 }
 
 .dark {
-  --background: oklch(0.17 0.006 75);
-  --foreground: oklch(0.94 0.008 85);
-  --card: oklch(0.205 0.007 75);
-  --card-foreground: oklch(0.94 0.008 85);
-  --popover: oklch(0.215 0.007 75);
-  --popover-foreground: oklch(0.94 0.008 85);
-  --primary: oklch(0.8 0.06 262);
-  --primary-foreground: oklch(0.18 0.02 265);
-  --secondary: oklch(0.25 0.008 75);
-  --secondary-foreground: oklch(0.92 0.008 85);
-  --muted: oklch(0.25 0.008 75);
-  --muted-foreground: oklch(0.68 0.012 80);
-  --accent: oklch(0.3 0.03 78);
-  --accent-foreground: oklch(0.88 0.06 82);
-  --brass: oklch(0.78 0.09 80);
+  --background: #011a33;
+  --foreground: #eef4fb;
+  --card: #01294f;
+  --card-foreground: #eef4fb;
+  --popover: #022e58;
+  --popover-foreground: #eef4fb;
+  --primary: #a9d2f5;
+  --primary-foreground: #01294f;
+  --secondary: #023463;
+  --secondary-foreground: #e3eefa;
+  --muted: #023463;
+  --muted-foreground: #a3bbd4;
+  --accent: #033b70;
+  --accent-foreground: #a9d2f5;
+  --highlight: #a9d2f5;
   --destructive: oklch(0.68 0.17 24);
   --success: oklch(0.72 0.11 155);
-  --border: oklch(1 0.01 85 / 10%);
-  --input: oklch(1 0.01 85 / 14%);
-  --ring: oklch(0.8 0.06 262 / 45%);
-  --chart-1: oklch(0.8 0.06 262);
-  --chart-2: oklch(0.78 0.09 80);
-  --chart-3: oklch(0.7 0.06 200);
-  --chart-4: oklch(0.7 0.09 40);
-  --chart-5: oklch(0.68 0.012 80);
-  --sidebar: oklch(0.155 0.006 75);
-  --sidebar-foreground: oklch(0.9 0.008 85);
-  --sidebar-primary: oklch(0.8 0.06 262);
-  --sidebar-primary-foreground: oklch(0.18 0.02 265);
-  --sidebar-accent: oklch(0.23 0.008 75);
-  --sidebar-accent-foreground: oklch(0.96 0.008 85);
-  --sidebar-border: oklch(1 0.01 85 / 8%);
-  --sidebar-ring: oklch(0.8 0.06 262 / 45%);
-  --shadow-color: 30 20% 2%;
+  --border: rgb(169 210 245 / 14%);
+  --input: rgb(169 210 245 / 20%);
+  --ring: rgb(169 210 245 / 45%);
+  --chart-1: #a9d2f5;
+  --chart-2: #5b9fe0;
+  --chart-3: #e3eefa;
+  --chart-4: #1767b3;
+  --chart-5: #a3bbd4;
+  --sidebar: #01172d;
+  --sidebar-foreground: #e3eefa;
+  --sidebar-primary: #a9d2f5;
+  --sidebar-primary-foreground: #01294f;
+  --sidebar-accent: #022e58;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(169 210 245 / 10%);
+  --sidebar-ring: rgb(169 210 245 / 45%);
+  --shadow-color: 210 100% 4%;
 }
 
 @layer base {
@@ -135,7 +148,6 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    font-feature-settings: "ss01", "cv11";
   }
   body {
     @apply bg-background text-foreground;
@@ -166,7 +178,7 @@
     stroke-width: 1.75;
   }
   ::selection {
-    background: color-mix(in oklch, var(--brass) 35%, transparent);
+    background: color-mix(in oklch, var(--highlight) 35%, transparent);
   }
 }
 
@@ -217,6 +229,23 @@
       radial-gradient(farthest-side at 100% 50%, hsl(var(--shadow-color) / 0.18), transparent) right / 0.75rem 100% no-repeat scroll;
   }
 
+  /* Brand display headings. The Brand Guide sets English headings in the
+     logo font ("Mirqath Display", capitals); until those font files are
+     added this uses Jost SemiBold in capitals with open tracking. */
+  .font-display {
+    font-family: var(--font-display, var(--font-jost)), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  /* Small blue label above a heading ("small titles" in the guide). */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
   /* One shared entrance animation for page content — a soft fade + rise,
      applied on every portal page's main wrapper so navigation feels alive
      without a JS animation library. */
@@ -258,7 +287,7 @@
     --muted: #f4f4f4;
     --muted-foreground: #555;
     --border: #d9d9d9;
-    --primary: oklch(0.34 0.085 262);
+    --primary: #01294f;
     --success: oklch(0.45 0.11 155);
     --destructive: oklch(0.5 0.19 27);
   }

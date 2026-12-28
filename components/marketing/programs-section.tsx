@@ -1,94 +1,167 @@
-import { BookOpenText, BookHeart, Mic, Sparkles } from "lucide-react";
-import { PROGRAMS as PROGRAM_NAMES } from "@/lib/registration/student-options";
+import { PROGRAMS } from "@/lib/registration/student-options";
+import { Eyebrow } from "@/components/brand/brand-elements";
 import { arabicFont } from "@/lib/fonts";
+import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
 
-// Names, levels and which are open come from the registration options, so
-// the home page and the registration form always agree.
-const DETAILS: Record<(typeof PROGRAM_NAMES)[number]["key"], { description: string; points: string[]; icon: typeof Mic }> = {
-  asas: {
-    description:
-      "The foundation — for students starting from the very beginning: Arabic letters, correct pronunciation, and reading the Qur'an confidently.",
-    points: ["Qaida Madaniyya from the Arabic letters", "Makharij & basic Tajweed", "17-phase tracked curriculum"],
-    icon: BookOpenText,
-  },
-  tamkeen: {
-    description:
-      "Strengthening — for students who can already read, building fluent, correct recitation with Tajweed applied throughout.",
-    points: ["Fluent recitation with applied Tajweed", "Teacher placement from your recitation", "10-phase tracked curriculum"],
-    icon: Mic,
-  },
-  khatm: {
-    description:
-      "Completing the Qur'an — reciting the whole Mushaf from beginning to end under a teacher's guidance, with Tajweed refined along the way.",
-    points: ["Complete recitation of the Qur'an", "Refined Tajweed & fluency", "10-phase tracked curriculum"],
-    icon: Sparkles,
-  },
-  hifz: {
-    description:
-      "Memorising the Qur'an — a structured Hifz programme with regular revision, for students ready to commit the Qur'an to heart.",
-    points: ["Structured memorisation plan", "Regular revision (muraja'ah)", "Close teacher follow-up"],
-    icon: BookHeart,
-  },
+// The three levels from the brochure. Programme names and which are open come
+// from the registration options, so the home page and the registration form
+// always agree. Level 3 (Advanced) has two paths: Khatm and Hifz.
+const program = (key: (typeof PROGRAMS)[number]["key"]) => PROGRAMS.find((p) => p.key === key)!;
+
+type Status = "open" | "later" | "planned";
+
+const STATUS_LABEL: Record<Status, string> = {
+  open: "Admissions open",
+  later: "Opens in a future session",
+  planned: "Planned, not yet started",
 };
 
-const PROGRAMS = PROGRAM_NAMES.map((p) => ({ ...p, ...DETAILS[p.key] }));
+function StatusTag({ status }: { status: Status }) {
+  return (
+    <span
+      className={cn(
+        "rounded-sm px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.06em] uppercase",
+        status === "open" && "bg-success/12 text-success",
+        status === "later" && "bg-muted text-muted-foreground",
+        status === "planned" && "border border-highlight/40 text-highlight",
+      )}
+    >
+      {STATUS_LABEL[status]}
+    </span>
+  );
+}
+
+const statusOf = (key: (typeof PROGRAMS)[number]["key"], planned = false): Status =>
+  planned ? "planned" : program(key).open ? "open" : "later";
+
+const LEVELS = [
+  {
+    number: "1",
+    level: "Basic",
+    title: "Foundation",
+    summary: "Arabic letters, Makharij, basic Tajweed and short surahs.",
+    programKey: "asas" as const,
+    details: [
+      { title: "Qaida Madaniyya", text: "From single letters to joined words." },
+      { title: "Arabic letters", text: "Every letter, in every form." },
+      { title: "Makharij training", text: "Each letter from its correct point." },
+      { title: "Basic Tajweed", text: "The first essential rules, read aloud." },
+      { title: "Short surahs", text: "Letters and rules put into practice." },
+      { title: "Error correction", text: "Mistakes corrected, one by one." },
+    ],
+  },
+  {
+    number: "2",
+    level: "Intermediate",
+    title: "Accuracy with fluency",
+    summary: "Full Tajweed, applied in guided recitation.",
+    programKey: "tamkeen" as const,
+    details: [
+      { title: "Full Tajweed", text: "All the rules, studied and applied." },
+      { title: "Guided recitation", text: "Reciting with a mentor who leads." },
+      { title: "Individual correction", text: "Feedback for each learner." },
+      { title: "Daily tracking", text: "Progress recorded every day." },
+      { title: "Weekly quizzes" },
+      { title: "Monthly tests" },
+    ],
+  },
+];
+
+const ADVANCED_PATHS = [
+  {
+    programKey: "khatm" as const,
+    title: "Khatm",
+    text: "Complete recitation of all 30 juz with correct Tajweed, under mentor supervision.",
+    planned: false,
+  },
+  {
+    programKey: "hifz" as const,
+    title: "Hifz",
+    text: "Structured memorization with daily Muraja'a.",
+    planned: true,
+  },
+];
+
+function ProgramName({ programKey }: { programKey: (typeof PROGRAMS)[number]["key"] }) {
+  const p = program(programKey);
+  return (
+    <span className="flex flex-wrap items-baseline gap-x-2 text-sm text-muted-foreground">
+      <span dir="rtl" lang="ar" className={`${arabicFont.className} text-xl leading-normal text-foreground`}>
+        {p.arabic}
+      </span>
+      {p.name}
+    </span>
+  );
+}
 
 export function ProgramsSection() {
   return (
-    <section id="programs" className="mx-auto max-w-6xl px-4 py-24 md:px-6">
+    <section id="programs" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 md:px-6 md:py-24">
       <Reveal className="max-w-2xl">
-        <p className="flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-          <span aria-hidden className="h-px w-6 bg-brass" />
-          Programs
-        </p>
-        <h2 className="mt-4 font-heading text-[2.25rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-5xl">
-          Four levels, one clear path
-        </h2>
+        <Eyebrow>Levels</Eyebrow>
+        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Three levels, one clear path</h2>
         <p className="mt-4 max-w-[58ch] text-muted-foreground">
-          From the first letters to memorising the whole Qur&apos;an. Admissions are currently open for Al Asas
-          (Level 1); the other levels open in future sessions.
+          Every learner starts at the right level and moves up one step at a time. Admissions are open for Level 1;
+          the other levels open in future sessions.
         </p>
       </Reveal>
 
-      <ol className="mt-14 border-t border-border">
-        {PROGRAMS.map((program, i) => (
-          <Reveal key={program.key} delay={i * 0.08}>
-            <li className="group grid gap-6 border-b border-border py-10 md:grid-cols-[7rem_1fr_1.1fr] md:gap-10">
-              <span className="font-heading text-6xl leading-none font-light text-brass tabular-nums">0{i + 1}</span>
+      <ol className="mt-12 space-y-6">
+        {LEVELS.map((lvl, i) => (
+          <Reveal as="li" key={lvl.number} delay={i * 0.06} className="rounded-2xl border border-border p-6 md:p-10">
+            <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
               <div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
-                  <span className="flex items-center gap-2 text-sm">
-                    <program.icon className="size-4" />
-                    {program.level}
+                <div className="flex items-center gap-4">
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-t-full bg-navy text-2xl font-semibold text-white dark:bg-primary dark:text-primary-foreground">
+                    {lvl.number}
                   </span>
-                  {program.open ? (
-                    <span className="rounded-md bg-success/12 px-2 py-0.5 text-xs font-medium text-success">
-                      Admissions open
-                    </span>
-                  ) : (
-                    <span className="rounded-md bg-muted px-2 py-0.5 text-xs">Opens in a future session</span>
-                  )}
+                  <div>
+                    <p className="eyebrow text-highlight">Level {lvl.number} · {lvl.level}</p>
+                    <h3 className="mt-1 text-2xl font-semibold">{lvl.title}</h3>
+                  </div>
                 </div>
-                <h3 className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span dir="rtl" lang="ar" className={`${arabicFont.className} text-3xl leading-normal`}>
-                    {program.arabic}
-                  </span>
-                  <span className="font-heading text-2xl font-normal tracking-[-0.015em]">{program.name}</span>
-                </h3>
-                <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-muted-foreground">{program.description}</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">{lvl.summary}</p>
+                <div className="mt-5 space-y-2">
+                  <ProgramName programKey={lvl.programKey} />
+                  <StatusTag status={statusOf(lvl.programKey)} />
+                </div>
               </div>
-              <ul className="space-y-3 self-center md:border-l md:border-border md:pl-10">
-                {program.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm">
-                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-brass" />
-                    <span>{point}</span>
+              <ul className="grid gap-x-8 gap-y-5 self-start sm:grid-cols-2">
+                {lvl.details.map((d) => (
+                  <li key={d.title} className="border-l-2 border-light-blue pl-4">
+                    <p className="font-semibold">{d.title}</p>
+                    {"text" in d && d.text && <p className="mt-0.5 text-sm text-muted-foreground">{d.text}</p>}
                   </li>
                 ))}
               </ul>
-            </li>
+            </div>
           </Reveal>
         ))}
+
+        <Reveal as="li" delay={0.12} className="rounded-2xl bg-pale-blue/70 p-6 md:p-10 dark:bg-secondary/40">
+          <div className="flex items-center gap-4">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-t-full bg-navy text-2xl font-semibold text-white dark:bg-primary dark:text-primary-foreground">
+              3
+            </span>
+            <div>
+              <p className="eyebrow text-highlight">Level 3 · Advanced</p>
+              <h3 className="mt-1 text-2xl font-semibold">Two paths</h3>
+            </div>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {ADVANCED_PATHS.map((path) => (
+              <div key={path.title} className="flex flex-col rounded-xl bg-background p-6 dark:bg-card">
+                <h4 className="text-xl font-semibold">{path.title}</h4>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{path.text}</p>
+                <div className="mt-5 space-y-2">
+                  <ProgramName programKey={path.programKey} />
+                  <StatusTag status={statusOf(path.programKey, path.planned)} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </ol>
     </section>
   );

@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { CONTACT_EMAIL, FAQ_UPDATED, formatLongDate } from "@/lib/site";
+import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
@@ -17,7 +18,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "When are classes held?",
-    a: "Classes run at 5:30 AM, 8:00 PM and 9:00 PM. Batches are assigned based on your choice, the Ustad's availability and batch capacity, and timings may shift slightly with prayer times.",
+    a: "Classes are online, four days a week, Sunday to Wednesday, at 5:30 AM, 8:00 PM or 9:00 PM. Batches are assigned based on your choice, the Ustad's availability and batch capacity, and timings may shift slightly with prayer times.",
   },
   {
     q: "How do classes and homework work?",
@@ -36,7 +37,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Email{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline underline-offset-4">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-highlight underline underline-offset-4">
           {CONTACT_EMAIL}
         </a>
         , or once you&apos;re registered, use Support in your portal&apos;s chat.
@@ -50,11 +51,8 @@ export function FaqSection() {
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 md:px-6">
       <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <Reveal className="md:sticky md:top-24 md:self-start">
-          <p className="flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            <span aria-hidden className="h-px w-6 bg-brass" />
-            Questions
-          </p>
-          <h2 className="mt-4 font-heading text-[2.25rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-5xl">
+          <Eyebrow>Questions</Eyebrow>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
             Frequently asked
           </h2>
           <p className="mt-4 text-sm text-muted-foreground">Last updated {formatLongDate(FAQ_UPDATED)}</p>
@@ -62,7 +60,7 @@ export function FaqSection() {
         <div className="divide-y divide-border border-y border-border">
           {FAQS.map((item) => (
             <details key={item.q} className="group py-1">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-left font-heading text-lg tracking-[-0.01em] transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-left text-lg font-medium transition-colors hover:text-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
               </summary>

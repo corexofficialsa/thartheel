@@ -16,7 +16,7 @@ const MAX_TABS = 5;
 const tabClass = (active: boolean) =>
   cn(
     "relative flex min-w-0 flex-1 flex-col items-center gap-1 px-1 pt-2.5 pb-2 text-[11px] font-medium whitespace-nowrap transition-colors",
-    "before:absolute before:top-0 before:left-1/2 before:h-0.5 before:w-6 before:-translate-x-1/2 before:rounded-full before:bg-brass before:transition-opacity",
+    "before:absolute before:top-0 before:left-1/2 before:h-0.5 before:w-6 before:-translate-x-1/2 before:rounded-full before:bg-highlight before:transition-opacity",
     active ? "text-foreground before:opacity-100" : "text-muted-foreground before:opacity-0"
   );
 

@@ -71,7 +71,7 @@ export default function PrivacyPage() {
       <MarketingNav />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pt-16 pb-24 md:px-6">
         <p className="flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-          <span aria-hidden className="h-px w-6 bg-brass" />
+          <span aria-hidden className="h-px w-6 bg-highlight" />
           Privacy
         </p>
         <h1 className="mt-4 font-heading text-[2.4rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-5xl">

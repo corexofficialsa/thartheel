@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
-import { LogoMark } from "@/components/brand/logo-mark";
 import { CopyButton } from "@/components/common/copy-button";
-import { CONTACT_EMAIL, TERMS_URL } from "@/lib/site";
+import { CONTACT_EMAIL, LOCATION, RUN_BY, TERMS_URL } from "@/lib/site";
 
 const LINKS = [
-  { href: "/#programs", label: "Programs" },
+  { href: "/#about", label: "About" },
+  { href: "/#programs", label: "Levels" },
+  { href: "/#roadmap", label: "Roadmap" },
   { href: "/#faq", label: "FAQ" },
   { href: "/register/student", label: "Student registration" },
   { href: "/register/teacher", label: "Teacher registration" },
@@ -14,18 +14,19 @@ const LINKS = [
   { href: "/privacy", label: "Privacy" },
 ];
 
+// Navy footer. On the home page it follows the navy "Work with us" section;
+// on other pages it stands on its own.
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-12 pb-24 text-sm text-muted-foreground md:grid-cols-[1fr_auto] md:px-6 md:pb-12">
-        <div className="space-y-3">
-          <Link href="/" className="inline-flex items-center gap-2" aria-label="Mirqath Quran Academy — home">
-            <LogoMark className="size-8" />
-            <span className="font-heading text-base text-foreground">Mirqath Quran Academy</span>
-          </Link>
+    <footer className="bg-navy text-light-blue">
+      <div className="mx-auto grid max-w-6xl gap-8 border-t border-white/10 px-4 pt-10 pb-24 text-sm md:grid-cols-[1fr_auto] md:px-6 md:pb-10">
+        <div className="space-y-2">
+          <p className="font-display text-base text-white">Mirqath Quran Academy</p>
+          <p>
+            {RUN_BY} · {LOCATION}
+          </p>
           <p className="flex items-center gap-1">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 hover:text-foreground">
-              <Mail className="size-4" />
+            <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">
               {CONTACT_EMAIL}
             </a>
             <CopyButton value={CONTACT_EMAIL} label="Copy email address" />
@@ -33,15 +34,15 @@ export function MarketingFooter() {
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 md:max-w-md md:justify-end">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors hover:text-foreground">
+            <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
               {l.label}
             </Link>
           ))}
-          <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">
+          <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
             Terms &amp; Conditions
           </a>
         </nav>
-        <p className="border-t border-border/60 pt-6 md:col-span-2">
+        <p className="border-t border-white/10 pt-6 md:col-span-2">
           &copy; {new Date().getFullYear()} Mirqath Quran Academy. All rights reserved.
         </p>
       </div>

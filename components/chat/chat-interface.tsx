@@ -160,7 +160,7 @@ export function ChatInterface({
             onClick={() => openContact(contact)}
             className={cn(
               "block w-full border-b border-border/60 px-4 py-3 text-left text-sm transition-colors hover:bg-accent",
-              selectedContact?.id === contact.id && "bg-card shadow-[inset_3px_0_0_var(--brass)]"
+              selectedContact?.id === contact.id && "bg-card shadow-[inset_3px_0_0_var(--highlight)]"
             )}
           >
             <div className="flex items-center justify-between gap-2">

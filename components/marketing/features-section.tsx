@@ -1,4 +1,5 @@
 import { CalendarCheck, MessageCircle, Mic2, ShieldCheck, Trophy, Video } from "lucide-react";
+import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 
 const FEATURES = [
@@ -36,14 +37,11 @@ const FEATURES = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="border-y border-border/60 bg-secondary/50">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-6">
+    <section id="features" className="scroll-mt-20">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:py-24 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-6">
         <Reveal className="md:sticky md:top-24 md:self-start">
-          <p className="flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            <span aria-hidden className="h-px w-6 bg-brass" />
-            The portal
-          </p>
-          <h2 className="mt-4 font-heading text-[2.25rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-5xl">
+          <Eyebrow>The learning portal</Eyebrow>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
             Everything a classroom needs, nothing it doesn&apos;t
           </h2>
           <p className="mt-4 max-w-[40ch] text-muted-foreground">One calm portal for students, teachers, and admins.</p>
@@ -53,8 +51,8 @@ export function FeaturesSection() {
           {FEATURES.map((feature, i) => (
             <Reveal key={feature.title} delay={(i % 2) * 0.08}>
               <div className="h-full border-t border-border py-7 sm:pr-8">
-                <feature.icon className="size-5 text-primary" />
-                <h3 className="mt-4 font-heading text-xl font-normal tracking-[-0.01em]">{feature.title}</h3>
+                <feature.icon className="size-6 text-highlight" strokeWidth={1.5} />
+                <h3 className="mt-4 text-lg font-semibold">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
               </div>
             </Reveal>

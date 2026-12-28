@@ -23,7 +23,7 @@ export function StatCard({
     <Card
       className={cn(
         "h-full",
-        href && "hover:-translate-y-0.5 hover:border-brass/40 hover:shadow-lifted",
+        href && "hover:-translate-y-0.5 hover:border-highlight/40 hover:shadow-lifted",
         className
       )}
     >

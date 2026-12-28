@@ -16,9 +16,12 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
-  { href: "/#programs", label: "Programs" },
-  { href: "/#features", label: "How it works" },
+  { href: "/#about", label: "About" },
+  { href: "/#programs", label: "Levels" },
+  { href: "/#teaching", label: "How we teach" },
+  { href: "/#roadmap", label: "Roadmap" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function MarketingNav() {
@@ -44,12 +47,12 @@ export function MarketingNav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2">
           <LogoMark className="size-9" />
-          <span className="font-heading text-lg font-medium tracking-[-0.01em]">
-            Mirqath<span className="hidden sm:inline"> Quran Academy</span>
+          <span className="font-display text-base tracking-[0.06em]">
+            Mirqath<span className="hidden sm:inline lg:inline md:hidden"> Quran Academy</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-7">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               {link.label}

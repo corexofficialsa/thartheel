@@ -106,7 +106,7 @@ export function NotificationBell({
                       {formatNotificationTime(item.created_at)}
                     </span>
                   </span>
-                  {!item.read_at && <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-brass" />}
+                  {!item.read_at && <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-highlight" />}
                 </DropdownMenuItem>
               );
             })}

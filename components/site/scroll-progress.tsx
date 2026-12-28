@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Thin brass bar across the top showing how far down the page you are.
+// Thin blue bar across the top showing how far down the page you are.
 // Updates a transform directly (no re-renders) on animation frames.
 export function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);
@@ -29,7 +29,7 @@ export function ScrollProgress() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 print:hidden">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-brass" />
+      <div ref={bar} className="h-full origin-left scale-x-0 bg-highlight" />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 
 const STEPS = [
@@ -20,21 +21,24 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-24 md:px-6">
+    <section className="bg-pale-blue/70 dark:bg-secondary/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
       <Reveal className="max-w-2xl">
-        <h2 className="font-heading text-[2.25rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-5xl">
+        <Eyebrow>Getting started</Eyebrow>
+        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
           Getting started takes minutes
         </h2>
       </Reveal>
 
       <div className="mt-14 grid gap-10 md:grid-cols-3">
         {STEPS.map((item, i) => (
-          <Reveal key={item.step} delay={i * 0.1} className="relative border-t border-border pt-6">
-            <span className="font-heading text-sm text-brass tabular-nums">{item.step}</span>
-            <h3 className="mt-3 font-heading text-2xl font-normal tracking-[-0.01em]">{item.title}</h3>
+          <Reveal key={item.step} delay={i * 0.1} className="relative border-t-2 border-light-blue pt-6">
+            <span className="text-sm font-semibold text-highlight tabular-nums">{item.step}</span>
+            <h3 className="mt-3 text-2xl font-semibold">{item.title}</h3>
             <p className="mt-2 max-w-[36ch] text-sm leading-relaxed text-muted-foreground">{item.description}</p>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Anek_Malayalam, Jost } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { CookieNotice } from "@/components/site/cookie-notice";
@@ -8,23 +8,27 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-// Geist for interface text, Fraunces (a warm, bookish serif) for display
-// headings — the variable names line up with the `--font-sans` /
-// `--font-heading` tokens in globals.css.
-const fontSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const fontHeading = Fraunces({
-  variable: "--font-heading",
+// Brand Guide fonts: Jost for all English text (Regular to Bold) and Anek
+// Malayalam for Malayalam. Both feed the `--font-sans` / `--font-heading`
+// stacks in globals.css; the browser picks Anek Malayalam only for
+// Malayalam characters, and next/font's unicode-range means it is only
+// downloaded on pages that actually show Malayalam.
+const fontJost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
   weight: "variable",
 });
 
+const fontAnek = Anek_Malayalam({
+  variable: "--font-anek",
+  subsets: ["malayalam"],
+  weight: "variable",
+  preload: false,
+});
+
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://") ? process.env.NEXT_PUBLIC_APP_URL : "https://www.mirqath.com";
 const DESCRIPTION =
-  "Mirqath Quran Academy — structured, teacher-led Quran learning from the Arabic letters to memorising the Qur'an, with live classes, homework and progress tracking.";
+  "Mirqath Quran Academy gives learners structured, hands-on training in correct recitation: Makhraj, Tajweed, recitation and Khatm, with qualified teachers who hold a valid Ijazah. Online, Sunday to Wednesday. Run by the RICC Youth Wing, Riyadh.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#152b54",
+  themeColor: "#01294F",
 };
 
 export default function RootLayout({
@@ -64,7 +68,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontHeading.variable} h-full antialiased`}
+      className={`${fontJost.variable} ${fontAnek.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

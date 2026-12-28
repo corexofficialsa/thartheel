@@ -1,8 +1,8 @@
 import { Noto_Naskh_Arabic } from "next/font/google";
 
-// Shared across every place an ayah is rendered (marketing hero, the
-// registration recitation prompt) so Arabic script always gets a proper
-// Naskh face instead of falling back to the OS's generic Arabic font.
+// Arabic face for names and titles (and the registration recitation prompt).
+// The Brand Guide asks for Foda (Arabic names and titles) and KFGQPC Hafs
+// Uthmanic Script (ayahs); Noto Naskh stands in until those files are added.
 export const arabicFont = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   weight: ["500", "600", "700"],

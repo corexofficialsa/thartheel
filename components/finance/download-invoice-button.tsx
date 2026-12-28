@@ -9,8 +9,8 @@ import { formatDate } from "@/lib/format-date";
 // Academy letterhead (public/brand/letterhead.jpg, A4). Content goes in the
 // clear band between the gold header rule (~52 mm) and the footer (~271 mm).
 const LETTERHEAD = "/brand/letterhead.jpg";
-const NAVY: [number, number, number] = [11, 31, 63];
-const GOLD: [number, number, number] = [192, 154, 91];
+const NAVY: [number, number, number] = [1, 41, 79];
+const BLUE: [number, number, number] = [23, 103, 179];
 const MUTED: [number, number, number] = [110, 110, 110];
 
 async function loadLetterhead(): Promise<string | null> {
@@ -95,7 +95,7 @@ export function DownloadInvoiceButton({
       doc.setFont("helvetica", "bold");
       doc.setFontSize(16);
       doc.text(`${amount.toFixed(2)} SAR`, 182, y + 13, { align: "right" });
-      doc.setDrawColor(...GOLD);
+      doc.setDrawColor(...BLUE);
       doc.setLineWidth(0.8);
       doc.line(20, y + 20, 190, y + 20);
       doc.setLineWidth(0.2);
