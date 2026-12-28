@@ -104,7 +104,7 @@ export function RoadmapArt({ now, planned }: { now: string; planned: string }) {
                 : "aspect-[1/1.6] w-full rounded-t-full border border-dashed border-highlight/50"
             }
           />
-          <span className="text-[0.65rem] font-semibold tracking-[0.12em] text-highlight uppercase">
+          <span className="text-[0.65rem] font-semibold tracking-[0.06em] text-highlight uppercase">
             {i + 1} · {label}
           </span>
         </div>

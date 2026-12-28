@@ -44,7 +44,7 @@ export function RoadmapSection({ showHeading = true }: { showHeading?: boolean }
                   <span className="text-sm font-semibold">{p.phase}</span>
                   <span
                     className={cn(
-                      "rounded-sm px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.1em] uppercase",
+                      "rounded-sm px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.06em] uppercase",
                       now ? "bg-highlight text-white dark:text-navy" : "border border-highlight/40 text-highlight",
                     )}
                   >

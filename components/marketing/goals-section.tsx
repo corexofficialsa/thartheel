@@ -22,7 +22,7 @@ export function GoalsSection() {
               <h3 className="mt-6 flex flex-wrap items-center gap-2 text-xl font-semibold">
                 {goal.title}
                 {"planned" in goal && goal.planned && (
-                  <span className="rounded-sm border border-highlight/40 px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.1em] text-highlight uppercase">
+                  <span className="rounded-sm border border-highlight/40 px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-[0.06em] text-highlight uppercase">
                     {t.goals.planned}
                   </span>
                 )}

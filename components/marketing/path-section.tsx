@@ -24,13 +24,13 @@ export function PathSection() {
 
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
             <Reveal>
-              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">{t.path.visionLabel}</p>
+              <p className="text-xs font-semibold tracking-[0.06em] text-light-blue uppercase">{t.path.visionLabel}</p>
               <p className="mt-3 text-xl leading-relaxed md:text-2xl">
                 {t.path.vision}
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">{t.path.missionLabel}</p>
+              <p className="text-xs font-semibold tracking-[0.06em] text-light-blue uppercase">{t.path.missionLabel}</p>
               <p className="mt-3 text-xl leading-relaxed md:text-2xl">
                 {t.path.mission}
               </p>

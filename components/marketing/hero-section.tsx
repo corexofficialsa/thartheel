@@ -66,7 +66,7 @@ export function HeroSection() {
 
         <motion.h1
           {...rise(0.16)}
-          className="mt-3 font-display text-[clamp(2.75rem,8.5vw,7.25rem)] leading-[0.95] tracking-[0.02em] text-navy dark:text-white"
+          className="mt-3 font-display text-[clamp(2.75rem,8.5vw,7.25rem)] leading-[0.95] text-navy dark:text-white"
         >
           {t.hero.titleTop}
           <br />

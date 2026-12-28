@@ -52,7 +52,7 @@ export function MarketingNav() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 md:mr-6">
           <LogoMark className="size-9" />
-          <span lang="en" className="font-display text-[0.8rem] tracking-[0.06em] whitespace-nowrap sm:text-base">Mirqath Quran Academy</span>
+          <span lang="en" className="font-display text-[0.8rem] whitespace-nowrap sm:text-base">Mirqath Quran Academy</span>
         </Link>
 
         <nav data-nav-links className="hidden items-center gap-6 lg:flex xl:gap-7">

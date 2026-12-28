@@ -80,7 +80,7 @@ export function HeroArch() {
             className="mt-8 w-full"
           >
             <span aria-hidden className="mx-auto block h-px w-16 bg-light-blue/50" />
-            <ul className="mt-6 space-y-2 text-[0.7rem] font-semibold tracking-[0.18em] text-light-blue uppercase">
+            <ul className="mt-6 space-y-2 text-[0.7rem] font-semibold tracking-[0.06em] text-light-blue uppercase">
               {[GOALS.slice(0, 3), GOALS.slice(3)].map((row) => (
                 <li key={row[0]} className="flex items-center justify-center gap-3">
                   {row.map((goal, i) => (
@@ -103,7 +103,7 @@ export function HeroArch() {
         transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
         className="absolute -bottom-6 -left-2 rounded-xl bg-background px-4 py-3 shadow-lifted ring-1 ring-border md:-left-10"
       >
-        <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-highlight uppercase">{t.arch.halqa}</p>
+        <p className="text-[0.65rem] font-semibold tracking-[0.06em] text-highlight uppercase">{t.arch.halqa}</p>
         <div aria-hidden className="mt-2 flex gap-1.5">
           {Array.from({ length: 6 }, (_, i) => (
             <span key={i} className="size-3 rounded-full border border-highlight bg-highlight/15" />
