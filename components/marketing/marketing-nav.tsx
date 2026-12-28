@@ -19,7 +19,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/levels", label: "Levels" },
-  { href: "/how-we-teach", label: "How we teach" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },

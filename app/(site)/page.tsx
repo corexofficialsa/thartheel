@@ -22,7 +22,7 @@ export default function HomePage() {
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-px overflow-hidden rounded-2xl border border-border bg-border">
           {[
             { href: "/about", label: "About us", text: "Vision, mission and values" },
-            { href: "/how-we-teach", label: "How we teach", text: "Small halqas, qualified mentors" },
+            { href: "/levels", label: "Levels", text: "All three levels in detail" },
             { href: "/roadmap", label: "Roadmap", text: "Where we are, and what is planned" },
             { href: "/faq", label: "Questions", text: "Registration, classes and fees" },
           ].map((l) => (

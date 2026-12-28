@@ -91,29 +91,6 @@ export function StepsArt() {
   );
 }
 
-// How we teach: a halqa drawn as six seats around the teacher.
-export function HalqaArt() {
-  const seats = Array.from({ length: 6 }, (_, i) => {
-    const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-    return { x: 50 + Math.cos(a) * 38, y: 50 + Math.sin(a) * 38 };
-  });
-  return (
-    <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[22rem]">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full text-light-blue">
-        <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeWidth="0.4" strokeDasharray="1.5 1.5" />
-        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="0.3" />
-        {seats.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r="5" fill="var(--background)" stroke="var(--blue)" strokeWidth="0.6" />
-        ))}
-      </svg>
-      <span className="absolute top-1/2 left-1/2 size-20 -translate-x-1/2 -translate-y-1/2 bg-navy [mask:url(/brand/mirqath-mark.png)_center/contain_no-repeat] dark:bg-light-blue" />
-      <p className="absolute inset-x-0 -bottom-2 text-center text-xs font-semibold tracking-[0.14em] text-highlight uppercase">
-        One teacher · at most 6 learners
-      </p>
-    </div>
-  );
-}
-
 // Roadmap: four arches, the first filled (now), the rest outlined (planned).
 export function RoadmapArt() {
   return (

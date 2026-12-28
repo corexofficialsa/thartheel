@@ -5,7 +5,6 @@ import { CONTACT_EMAIL, LOCATION, RUN_BY, TERMS_URL } from "@/lib/site";
 const LINKS = [
   { href: "/about", label: "About" },
   { href: "/levels", label: "Levels" },
-  { href: "/how-we-teach", label: "How we teach" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },

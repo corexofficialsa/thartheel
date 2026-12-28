@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GoalsSection } from "@/components/marketing/goals-section";
 import { PageHero, StepsArt } from "@/components/marketing/page-hero";
+import { LevelsDetail } from "@/components/marketing/levels-detail";
 import { ProgramsSection } from "@/components/marketing/programs-section";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function LevelsPage() {
         art={<StepsArt />}
       />
       <ProgramsSection showHeading={false} />
+      <LevelsDetail />
       <GoalsSection />
     </>
   );
