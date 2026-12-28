@@ -16,7 +16,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import type { UnreadCounts } from "@/lib/notifications/counts";
-import { arabicFont } from "@/lib/fonts";
+import { ayahFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import { getActiveHref, getNavItems, ROLE_LABEL } from "./nav-config";
 import { UnreadBadge } from "./unread-badge";
@@ -70,7 +70,7 @@ export function AppSidebar({ role, unread }: { role: UserRole; unread: UnreadCou
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="px-5 pb-6">
-        <p dir="rtl" lang="ar" className={cn(arabicFont.className, "text-right text-base leading-loose text-muted-foreground/70")}>
+        <p dir="rtl" lang="ar" className={cn(ayahFont.className, "text-right text-base leading-loose text-muted-foreground/70")}>
           وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا
         </p>
       </SidebarFooter>

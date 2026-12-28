@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { GENDERS, PROGRAMS, SKILL_QUESTIONS, TERMS_URL, TIME_SLOTS } from "@/lib/registration/student-options";
 import { cn } from "@/lib/utils";
 import { studentStepSchemas } from "@/lib/validation/registration";
+import { arabicFont } from "@/lib/fonts";
 import { AyahRecorderField } from "./ayah-recorder-field";
 import { RegistrationSuccess } from "./registration-success";
 
@@ -193,7 +194,7 @@ export function StudentRegistrationForm({
             label={
               <>
                 {q.title}{" "}
-                <span dir="rtl" lang="ar" className="font-normal text-muted-foreground">
+                <span dir="rtl" lang="ar" className={`${arabicFont.className} font-normal text-muted-foreground`}>
                   ({q.arabic})
                 </span>
               </>
@@ -254,7 +255,7 @@ export function StudentRegistrationForm({
                 onSelect={() => levelId && set("levelId", levelId)}
                 title={
                   <>
-                    <span dir="rtl" lang="ar">
+                    <span dir="rtl" lang="ar" className={arabicFont.className}>
                       {p.arabic}
                     </span>{" "}
                     {p.name}

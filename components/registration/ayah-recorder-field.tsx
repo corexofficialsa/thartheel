@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, RotateCcw, Square, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { arabicFont } from "@/lib/fonts";
+import { ayahFont } from "@/lib/fonts";
 import { MAX_RECITATION_BYTES } from "@/lib/registration/student-options";
 
 // Long enough for the longer test ayahs (Maryam–Al-Furqan) at a slow pace.
@@ -139,7 +139,7 @@ export function AyahRecorderField({
       </div>
 
       <div className="space-y-2 rounded-xl bg-secondary/50 p-4 text-center">
-        <p dir="rtl" lang="ar" className={`${arabicFont.className} text-2xl leading-loose`}>
+        <p dir="rtl" lang="ar" className={`${ayahFont.className} text-2xl leading-loose`}>
           {ayah.arabicText}
         </p>
         <p className="text-sm text-muted-foreground">{ayah.translation}</p>
