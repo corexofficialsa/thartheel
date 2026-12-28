@@ -229,12 +229,11 @@
       radial-gradient(farthest-side at 100% 50%, hsl(var(--shadow-color) / 0.18), transparent) right / 0.75rem 100% no-repeat scroll;
   }
 
-  /* Brand display headings. The Brand Guide sets English headings in the
-     logo font ("Mirqath Display", capitals); until those font files are
-     added this uses Jost SemiBold in capitals with open tracking. */
+  /* Brand display headings: the logo font "Mirqath Display", in capitals.
+     Malayalam letters fall through to Anek Malayalam. */
   .font-display {
-    font-family: var(--font-display, var(--font-jost)), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 600;
+    font-family: var(--font-display), var(--font-jost), var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }

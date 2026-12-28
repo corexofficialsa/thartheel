@@ -1,6 +1,16 @@
 import localFont from "next/font/local";
 import { Noto_Naskh_Arabic } from "next/font/google";
 
+// Brand Guide: "Mirqath Display" (the logo lettering) for English headings,
+// in capitals. Taken from the copy embedded in the official Brand Guide PDF:
+// it has A-Z and 0-9; punctuation falls back to Jost letter by letter.
+export const displayFont = localFont({
+  src: "../app/fonts/MirqathDisplay.ttf",
+  variable: "--font-display",
+  display: "swap",
+  fallback: ["sans-serif"],
+});
+
 // Brand Guide: Foda for Arabic names and titles only (the academy name,
 // programme names). File supplied by the academy: app/fonts/FodaFreeFont.ttf.
 export const arabicFont = localFont({

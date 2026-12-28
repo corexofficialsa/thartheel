@@ -6,6 +6,7 @@ import { CookieNotice } from "@/components/site/cookie-notice";
 import { UtmCapture } from "@/components/site/utm-capture";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { displayFont } from "@/lib/fonts";
 import "./globals.css";
 
 // Brand Guide fonts: Jost for all English text (Regular to Bold) and Anek
@@ -68,7 +69,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontJost.variable} ${fontAnek.variable} h-full antialiased`}
+      className={`${fontJost.variable} ${fontAnek.variable} ${displayFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
