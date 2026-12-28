@@ -1,22 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/brand/brand-elements";
-import { LEVELS, statusOf } from "@/lib/marketing/levels";
+import { levelsFor, statusOf } from "@/lib/marketing/levels";
 import { LevelArch, StatusTag } from "./level-parts";
 import { Reveal } from "./reveal";
+import { useCopy, useLang } from "@/components/i18n/lang-provider";
 
 // The three levels as cards, each linking to its full details on /levels.
 export function ProgramsSection({ showHeading = true }: { showHeading?: boolean }) {
+  const t = useCopy();
+  const LEVELS = levelsFor(useLang());
   return (
     <section id="programs" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 md:px-10 md:py-28">
       {showHeading && (
         <Reveal className="max-w-2xl">
-          <Eyebrow>Levels</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Three levels, one clear path</h2>
-          <p className="mt-4 max-w-[58ch] text-muted-foreground">
-            Every learner starts at the right level and moves up one step at a time. Admissions are open for Level 1;
-            the other levels open in future sessions.
-          </p>
+          <Eyebrow>{t.levels.eyebrow}</Eyebrow>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.levels.title}</h2>
+          <p className="mt-4 max-w-[58ch] text-muted-foreground">{t.levels.intro}</p>
         </Reveal>
       )}
 
@@ -37,7 +39,7 @@ export function ProgramsSection({ showHeading = true }: { showHeading?: boolean 
                 />
                 <LevelArch number={lvl.number} />
                 <p className="eyebrow mt-6 text-highlight">
-                  Level {lvl.number} · {lvl.level}
+                  {t.levels.levelWord} {lvl.number} · {lvl.level}
                 </p>
                 <h3 className="mt-2 text-2xl font-semibold">{lvl.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{lvl.summary}</p>
@@ -47,7 +49,7 @@ export function ProgramsSection({ showHeading = true }: { showHeading?: boolean 
                   ))}
                 </div>
                 <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-highlight">
-                  See the details <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  {t.levels.seeDetails} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             </Reveal>

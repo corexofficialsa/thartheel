@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,30 @@ const emptySubscribe = () => () => {};
 // the theme (read from localStorage) is known.
 function useIsMounted() {
   return useSyncExternalStore(emptySubscribe, () => true, () => false);
+}
+
+// Spreads the new theme outward from the button in a circle that grows to
+// cover the whole screen. Falls back to an instant switch when the browser
+// has no View Transitions or the visitor prefers reduced motion.
+function switchTheme(event: React.MouseEvent<HTMLButtonElement>, next: string, setTheme: (theme: string) => void) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduce) {
+    setTheme(next);
+    return;
+  }
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const transition = document.startViewTransition(() => {
+    flushSync(() => setTheme(next));
+  });
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+    );
+  });
 }
 
 export function ThemeToggle() {
@@ -26,7 +51,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       className="size-8"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={(event) => switchTheme(event, resolvedTheme === "dark" ? "light" : "dark", setTheme)}
       aria-label="Toggle theme"
     >
       {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}

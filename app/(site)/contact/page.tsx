@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/marketing/page-hero";
+import { getCopy } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,12 +9,13 @@ export const metadata: Metadata = {
 
 // The contact details themselves are in "Work with us", which closes every
 // page of the site, so this page is just its introduction.
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getCopy();
   return (
     <PageHero
-      eyebrow="Contact"
-      title="Work with us"
-      intro="We welcome learners, parents, sponsors and Qur'anic initiatives. Call, email, or register below."
+      eyebrow={t.pages.contactEyebrow}
+      title={t.pages.contactTitle}
+      intro={t.pages.contactIntro}
     />
   );
 }

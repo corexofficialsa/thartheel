@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useCopy } from "@/components/i18n/lang-provider";
 
 // The hero's brand piece, built from the Brand Guide's own elements instead
 // of a photo: a navy arch with fine echoing arch lines that draw themselves
@@ -17,10 +18,11 @@ function archPath(inset: number) {
 }
 
 const ECHOES = [18, 36, 54, 72];
-const GOALS = ["Makhraj", "Tajweed", "Recitation", "Khatm", "Hifz"];
 
 export function HeroArch() {
   const reduce = useReducedMotion();
+  const t = useCopy();
+  const GOALS = t.arch.goals;
 
   return (
     <div className="relative mx-auto w-full max-w-[22rem] md:max-w-[25rem]">
@@ -101,13 +103,13 @@ export function HeroArch() {
         transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
         className="absolute -bottom-6 -left-2 rounded-xl bg-background px-4 py-3 shadow-lifted ring-1 ring-border md:-left-10"
       >
-        <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-highlight uppercase">One halqa</p>
+        <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-highlight uppercase">{t.arch.halqa}</p>
         <div aria-hidden className="mt-2 flex gap-1.5">
           {Array.from({ length: 6 }, (_, i) => (
             <span key={i} className="size-3 rounded-full border border-highlight bg-highlight/15" />
           ))}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">At most 6 learners</p>
+        <p className="mt-2 text-xs text-muted-foreground">{t.arch.halqaText}</p>
       </motion.div>
     </div>
   );

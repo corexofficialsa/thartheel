@@ -1,22 +1,19 @@
+"use client";
+
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
+import { useCopy } from "@/components/i18n/lang-provider";
 
-const VALUES = [
-  { title: "Quality before quantity", text: "A few learners, taught well." },
-  { title: "Amanah", text: "Teaching the Qur'an is a trust." },
-  { title: "Accountability", text: "Regular visits and reports." },
-  { title: "Individual attention", text: "Every learner is heard." },
-  { title: "Qualified mentorship", text: "Teachers with a valid Ijazah." },
-  { title: "Transparency", text: "Progress you can see." },
-];
 
 export function ValuesSection() {
+  const t = useCopy();
+  const VALUES = t.values.items;
   return (
     <section id="values" className="scroll-mt-20 bg-pale-blue/70 dark:bg-secondary/40">
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
-        <Eyebrow>Our values</Eyebrow>
-        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Growing with responsibility</h2>
+        <Eyebrow>{t.values.eyebrow}</Eyebrow>
+        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.values.title}</h2>
       </Reveal>
       <ul className="mt-12 grid border-t border-light-blue grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         {VALUES.map((value, i) => (

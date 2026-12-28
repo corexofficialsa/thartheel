@@ -1,14 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LEVELS, program, statusOf } from "@/lib/marketing/levels";
+import { levelsFor, program, statusOf } from "@/lib/marketing/levels";
 import { cn } from "@/lib/utils";
 import { LevelArch, ProgramName, StatusTag } from "./level-parts";
 import { Reveal } from "./reveal";
+import { useCopy, useLang } from "@/components/i18n/lang-provider";
 
 // All three levels in full, one after another, on the Levels page. Each has
 // an id (#foundation, #intermediate, #advanced) so the cards can link to it.
 export function LevelsDetail() {
+  const t = useCopy();
+  const LEVELS = levelsFor(useLang());
   return (
     <>
       {LEVELS.map((lvl, i) => {
@@ -23,7 +28,7 @@ export function LevelsDetail() {
               <Reveal className="md:sticky md:top-24 md:self-start">
                 <LevelArch number={lvl.number} className="size-16 text-3xl" />
                 <p className="eyebrow mt-6 text-highlight">
-                  Level {lvl.number} · {lvl.level}
+                  {t.levels.levelWord} {lvl.number} · {lvl.level}
                 </p>
                 <h2 className="mt-3 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{lvl.title}</h2>
                 <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">{lvl.summary}</p>
@@ -35,7 +40,7 @@ export function LevelsDetail() {
                 )}
                 {open && (
                   <Button size="lg" className="mt-8 h-12 rounded-xl px-6 text-base" nativeButton={false} render={<Link href="/register/student" />}>
-                    Register for this level <ArrowRight className="size-4" />
+                    {t.levels.registerForLevel} <ArrowRight className="size-4" />
                   </Button>
                 )}
               </Reveal>

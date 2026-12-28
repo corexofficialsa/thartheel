@@ -356,3 +356,45 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Malayalam: no capitals or wide tracking (they only suit Latin script),
+   and a little more line height for the taller Malayalam letterforms.
+   Unlayered so it wins over the utility classes on each heading. */
+:lang(ml) .font-display,
+:lang(ml) .eyebrow,
+:lang(ml) .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+}
+:lang(ml) .font-display {
+  line-height: 1.25;
+}
+:lang(ml) h1.font-display {
+  font-size: clamp(2.1rem, 6.5vw, 5.25rem);
+}
+:lang(ml) p,
+:lang(ml) li {
+  line-height: 1.75;
+}
+
+/* Theme switch: the new theme spreads out from the toggle as a circle
+   (View Transitions API; browsers without it just switch instantly). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Malayalam menu words are longer: keep the burger menu up to 1440px. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :lang(ml) [data-nav-links] {
+    display: none;
+  }
+  :lang(ml) [data-nav-menu] {
+    display: flex;
+  }
+}
+/* A long Malayalam word must never push a heading past a phone screen. */
+:lang(ml) :is(h1, h2, h3) {
+  overflow-wrap: anywhere;
+}

@@ -92,10 +92,10 @@ export function StepsArt() {
 }
 
 // Roadmap: four arches, the first filled (now), the rest outlined (planned).
-export function RoadmapArt() {
+export function RoadmapArt({ now, planned }: { now: string; planned: string }) {
   return (
     <div aria-hidden className="mx-auto flex max-w-md items-end justify-center gap-3">
-      {["Now", "Planned", "Planned", "Planned"].map((label, i) => (
+      {[now, planned, planned, planned].map((label, i) => (
         <div key={i} className="flex flex-1 flex-col items-center gap-3">
           <span
             className={

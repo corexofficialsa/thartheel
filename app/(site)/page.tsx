@@ -6,10 +6,12 @@ import { GoalsSection } from "@/components/marketing/goals-section";
 import { ProgramsSection } from "@/components/marketing/programs-section";
 import { PathSection } from "@/components/marketing/path-section";
 import { HowItWorksSection } from "@/components/marketing/how-it-works-section";
+import { getCopy } from "@/lib/i18n/server";
 
 // Home page: the short version of everything, each part linking on to its
 // own page. Content follows the official brochure and Brand Guide.
-export default function HomePage() {
+export default async function HomePage() {
+  const t = await getCopy();
   return (
     <>
       <HeroSection />
@@ -18,14 +20,9 @@ export default function HomePage() {
       <PathSection />
       <ProgramsSection />
       <HowItWorksSection />
-      <nav aria-label="More about the academy" className="mx-auto max-w-7xl px-5 py-16 md:px-10">
+      <nav aria-label={t.pages.homeLinksLabel} className="mx-auto max-w-7xl px-5 py-16 md:px-10">
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-px overflow-hidden rounded-2xl border border-border bg-border">
-          {[
-            { href: "/about", label: "About us", text: "Vision, mission and values" },
-            { href: "/levels", label: "Levels", text: "All three levels in detail" },
-            { href: "/roadmap", label: "Roadmap", text: "Where we are, and what is planned" },
-            { href: "/faq", label: "Questions", text: "Registration, classes and fees" },
-          ].map((l) => (
+          {t.pages.homeLinks.map((l) => (
             <li key={l.href} className="bg-background">
               <Link href={l.href} className="group flex h-full items-center justify-between gap-4 p-6 transition-colors hover:bg-pale-blue/60 dark:hover:bg-secondary">
                 <span>

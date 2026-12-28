@@ -1,15 +1,16 @@
+"use client";
+
 import { ClipboardCheck, Ear, ListOrdered, ScrollText } from "lucide-react";
 import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
+import { useCopy } from "@/components/i18n/lang-provider";
 
-const PILLARS = [
-  { icon: ScrollText, title: "Qualified teachers", text: "Every teacher holds a valid Ijazah." },
-  { icon: Ear, title: "Individual attention", text: "Each learner is heard and corrected." },
-  { icon: ListOrdered, title: "Scientific sequence", text: "One clear step after another." },
-  { icon: ClipboardCheck, title: "Close tracking", text: "Progress recorded every day." },
-];
+const ICONS = [ScrollText, Ear, ListOrdered, ClipboardCheck];
+
 
 export function PathSection() {
+  const t = useCopy();
+  const PILLARS = t.path.pillars.map((p, i) => ({ ...p, icon: ICONS[i] }));
   return (
     <section id="path" className="relative scroll-mt-20">
       <TriWave />
@@ -17,21 +18,21 @@ export function PathSection() {
         <HalfSymbol />
         <div className="relative mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
           <Reveal className="max-w-2xl">
-            <Eyebrow onDark>The Mirqath Path</Eyebrow>
-            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Where we are going, and how</h2>
+            <Eyebrow onDark>{t.path.eyebrow}</Eyebrow>
+            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.path.title}</h2>
           </Reveal>
 
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
             <Reveal>
-              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">Vision</p>
+              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">{t.path.visionLabel}</p>
               <p className="mt-3 text-xl leading-relaxed md:text-2xl">
-                To become a trusted model for structured, quality Qur&apos;an learning across Saudi Arabia and the wider GCC.
+                {t.path.vision}
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">Mission</p>
+              <p className="text-xs font-semibold tracking-[0.14em] text-light-blue uppercase">{t.path.missionLabel}</p>
               <p className="mt-3 text-xl leading-relaxed md:text-2xl">
-                To help learners excel in Makhraj, Tajweed, recitation, Khatm and Hifz, guided by qualified teachers.
+                {t.path.mission}
               </p>
             </Reveal>
           </div>

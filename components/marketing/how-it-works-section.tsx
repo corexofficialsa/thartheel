@@ -1,32 +1,20 @@
+"use client";
+
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
+import { useCopy } from "@/components/i18n/lang-provider";
 
-const STEPS = [
-  {
-    step: "01",
-    title: "Register",
-    description: "Choose student or teacher and fill in your details. Students also record a short recitation of an ayah.",
-  },
-  {
-    step: "02",
-    title: "Admin review",
-    description: "An admin reviews every registration before approving it — usually within a day or two.",
-  },
-  {
-    step: "03",
-    title: "Start learning",
-    description: "Log in, get placed in a classroom, and join your first live class.",
-  },
-];
 
 export function HowItWorksSection() {
+  const t = useCopy();
+  const STEPS = t.steps.items.map((s, i) => ({ step: `0${i + 1}`, title: s.title, description: s.text }));
   return (
     <section className="bg-pale-blue/70 dark:bg-secondary/40">
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
-        <Eyebrow>Getting started</Eyebrow>
+        <Eyebrow>{t.steps.eyebrow}</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
-          Getting started takes minutes
+          {t.steps.title}
         </h2>
       </Reveal>
 

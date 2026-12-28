@@ -5,7 +5,7 @@ import { HeroArch } from "@/components/marketing/hero-arch";
 import { PageHero } from "@/components/marketing/page-hero";
 import { PathSection } from "@/components/marketing/path-section";
 import { ValuesSection } from "@/components/marketing/values-section";
-import { RUN_BY } from "@/lib/site";
+import { getCopy } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,13 +13,14 @@ export const metadata: Metadata = {
     "Mirqath Quran Academy: a Qur'an education initiative in Riyadh, run by the RICC Youth Wing. Our vision, mission and values.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getCopy();
   return (
     <>
       <PageHero
-        eyebrow="About us"
+        eyebrow={t.pages.aboutEyebrow}
         title="Mirqath Quran Academy"
-        intro={`A Qur'an education initiative giving learners structured, hands-on training in correct recitation. ${RUN_BY}.`}
+        intro={t.pages.aboutIntro}
         art={<HeroArch />}
       />
       <AboutSection />

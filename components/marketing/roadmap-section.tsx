@@ -1,24 +1,28 @@
+"use client";
+
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
+import { useCopy } from "@/components/i18n/lang-provider";
 
-const PHASES = [
-  { phase: "Phase 1", status: "Now", title: "Pilot execution", text: "Two halqas with a small first batch, before we scale." },
-  { phase: "Phase 2", status: "Planned", title: "Age-group expansion", text: "Juniors (ages 9–15) and Kids (ages 3–8)." },
-  { phase: "Phase 3", status: "Planned", title: "Hifz and scholarships", text: "Wider Hifz pathways and sponsored scholarships." },
-  { phase: "Phase 4", status: "Planned", title: "GCC expansion", text: "Online learning for Malayali communities in the GCC." },
-];
 
 export function RoadmapSection({ showHeading = true }: { showHeading?: boolean }) {
+  const t = useCopy();
+  const PHASES = t.roadmap.phases.map((p, i) => ({
+    ...p,
+    phase: `${t.roadmap.phaseWord} ${i + 1}`,
+    now: i === 0,
+    status: i === 0 ? t.roadmap.now : t.roadmap.planned,
+  }));
   return (
     <section id="roadmap" className="scroll-mt-20">
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
         {showHeading && (
         <Reveal className="max-w-2xl">
-          <Eyebrow>Roadmap</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Starting small, on purpose</h2>
+          <Eyebrow>{t.roadmap.eyebrow}</Eyebrow>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.roadmap.title}</h2>
           <p className="mt-4 max-w-[56ch] text-muted-foreground">
-            We are in the first phase now. The later phases are planned and have not started yet.
+            {t.roadmap.intro}
           </p>
         </Reveal>
         )}
@@ -26,7 +30,7 @@ export function RoadmapSection({ showHeading = true }: { showHeading?: boolean }
         <ol className={`relative ${showHeading ? "mt-12" : ""} grid gap-8 md:grid-cols-4 md:gap-6`}>
           <span aria-hidden className="absolute top-[0.6rem] right-0 left-0 hidden h-px bg-border md:block" />
           {PHASES.map((p, i) => {
-            const now = p.status === "Now";
+            const now = p.now;
             return (
               <Reveal as="li" key={p.phase} delay={i * 0.08} className="relative border-l border-border pl-6 md:border-l-0 md:pl-0">
                 <span

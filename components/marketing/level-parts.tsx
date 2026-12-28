@@ -1,8 +1,12 @@
+"use client";
+
 import { arabicFont } from "@/lib/fonts";
-import { STATUS_LABEL, program, type LevelStatus, type ProgramKey } from "@/lib/marketing/levels";
+import { program, type LevelStatus, type ProgramKey } from "@/lib/marketing/levels";
 import { cn } from "@/lib/utils";
+import { useCopy } from "@/components/i18n/lang-provider";
 
 export function StatusTag({ status, onDark }: { status: LevelStatus; onDark?: boolean }) {
+  const t = useCopy();
   return (
     <span
       className={cn(
@@ -12,7 +16,7 @@ export function StatusTag({ status, onDark }: { status: LevelStatus; onDark?: bo
         status === "planned" && (onDark ? "border border-light-blue/50 text-light-blue" : "border border-highlight/40 text-highlight"),
       )}
     >
-      {STATUS_LABEL[status]}
+      {t.levels.status[status]}
     </span>
   );
 }

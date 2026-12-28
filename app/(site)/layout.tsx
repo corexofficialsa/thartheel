@@ -1,3 +1,5 @@
+import { LangProvider } from "@/components/i18n/lang-provider";
+import { getLang } from "@/lib/i18n/server";
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
@@ -7,9 +9,11 @@ import { ScrollProgress } from "@/components/site/scroll-progress";
 
 // Shared frame for the public website: every page ends with "Work with us"
 // (contacts and registration) running into the navy footer.
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <div className="flex min-h-svh flex-col">
+    <LangProvider lang={lang}>
+    <div lang={lang} className="flex min-h-svh flex-col">
       <ScrollProgress />
       <MarketingNav />
       <main id="main" className="flex-1">
@@ -20,5 +24,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <BackToTop />
       <FloatingContact />
     </div>
+    </LangProvider>
   );
 }
