@@ -46,10 +46,11 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
-export function FaqSection() {
+export function FaqSection({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 md:px-6">
-      <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+    <section id="faq" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 md:px-10">
+      <div className={showHeading ? "grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16" : "mx-auto max-w-3xl"}>
+        {showHeading && (
         <Reveal className="md:sticky md:top-24 md:self-start">
           <Eyebrow>Questions</Eyebrow>
           <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
@@ -57,6 +58,7 @@ export function FaqSection() {
           </h2>
           <p className="mt-4 text-sm text-muted-foreground">Last updated {formatLongDate(FAQ_UPDATED)}</p>
         </Reveal>
+        )}
         <div className="divide-y divide-border border-y border-border">
           {FAQS.map((item) => (
             <details key={item.q} className="group py-1">

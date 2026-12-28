@@ -11,7 +11,7 @@ const GOALS = [
 
 export function GoalsSection() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
+    <section className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
         <Eyebrow>What learners work toward</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Five goals, in order</h2>

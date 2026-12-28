@@ -38,7 +38,7 @@ const FEATURES = [
 export function FeaturesSection() {
   return (
     <section id="features" className="scroll-mt-20">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:py-24 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-6">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:py-24 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10">
         <Reveal className="md:sticky md:top-24 md:self-start">
           <Eyebrow>The learning portal</Eyebrow>
           <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">

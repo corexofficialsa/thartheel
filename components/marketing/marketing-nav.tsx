@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { GraduationCap, LogIn, Menu, UserPlus, Users } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo-mark";
@@ -13,19 +13,22 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
-  { href: "/#about", label: "About" },
-  { href: "/#programs", label: "Levels" },
-  { href: "/#teaching", label: "How we teach" },
-  { href: "/#roadmap", label: "Roadmap" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/levels", label: "Levels" },
+  { href: "/how-we-teach", label: "How we teach" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function MarketingNav() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Closing the sheet (React state) and next/link's own click handling
@@ -44,7 +47,7 @@ export function MarketingNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 md:bg-background/80 md:backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
         <Link href="/" className="flex items-center gap-2">
           <LogoMark className="size-9" />
           <span className="font-display text-[0.8rem] tracking-[0.06em] sm:text-base">Mirqath Quran Academy</span>
@@ -52,9 +55,19 @@ export function MarketingNav() {
 
         <nav className="hidden items-center gap-6 lg:flex xl:gap-7">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "relative py-2 text-sm transition-colors hover:text-foreground",
+                isActive(link.href)
+                  ? "font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-highlight"
+                  : "text-muted-foreground",
+              )}
+            >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -103,34 +116,38 @@ export function MarketingNav() {
           </SheetHeader>
           <div className="flex flex-col gap-1 px-4">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                onClick={navigateFromSheet(link.href)}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "flex min-h-11 items-center rounded-lg px-3 text-base hover:bg-secondary hover:text-foreground",
+                  isActive(link.href) ? "bg-secondary font-medium text-foreground" : "text-muted-foreground",
+                )}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="my-2 h-px bg-border" />
             <Link
               href="/register/student"
               onClick={navigateFromSheet("/register/student")}
-              className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary"
+              className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium hover:bg-secondary"
             >
               Register as a student
             </Link>
             <Link
               href="/register/teacher"
               onClick={navigateFromSheet("/register/teacher")}
-              className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary"
+              className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium hover:bg-secondary"
             >
               Register as a teacher
             </Link>
             <Link
               href="/login"
               onClick={navigateFromSheet("/login")}
-              className="mt-2 rounded-lg bg-primary px-3 py-2 text-center text-sm font-medium text-primary-foreground"
+              className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3 text-base font-medium text-primary-foreground"
             >
               Log in
             </Link>

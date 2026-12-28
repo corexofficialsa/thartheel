@@ -12,7 +12,7 @@ const FACTS = [
 export function AboutSection() {
   return (
     <section id="about" className="scroll-mt-20 bg-pale-blue/70 dark:bg-secondary/40">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-2 md:gap-16 md:px-6 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
         <Reveal>
           <Eyebrow>Who we are</Eyebrow>
           <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">A Qur&apos;an education initiative in Riyadh</h2>

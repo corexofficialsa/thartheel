@@ -13,7 +13,7 @@ const VALUES = [
 export function ValuesSection() {
   return (
     <section id="values" className="scroll-mt-20 bg-pale-blue/70 dark:bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
         <Eyebrow>Our values</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Growing with responsibility</h2>

@@ -4,21 +4,34 @@ import { cn } from "@/lib/utils";
 // Graphic elements from the Brand Guide: the arch, the wave and the half
 // symbol. They are decoration only, so they are hidden from screen readers.
 
-// A soft wave that joins two sections. `className` sets its colour through
-// `text-*` (the wave is filled with currentColor), so it matches the section
-// it leads into.
-export function WaveDivider({ className, flip }: { className?: string; flip?: boolean }) {
+// The brand's tri-colour wave: light blue, blue and navy bands that flow
+// across the full width. `into` is the colour of the section that follows,
+// so the last band blends into it. `flip` turns it upside down for the
+// bottom edge of a navy section.
+const WAVE_FILL = { navy: "var(--navy)", white: "var(--background)", pale: "var(--pale-blue)" } as const;
+
+export function TriWave({
+  className,
+  into = "navy",
+  flip,
+}: {
+  className?: string;
+  into?: keyof typeof WAVE_FILL;
+  flip?: boolean;
+}) {
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1440 80"
+      viewBox="0 0 1440 180"
       preserveAspectRatio="none"
-      className={cn("block h-10 w-full md:h-16", flip && "rotate-180", className)}
+      className={cn("block h-16 w-full md:h-28", flip && "rotate-180", className)}
     >
-      <path
-        fill="currentColor"
-        d="M0 48c120-20 240-36 360-30s240 34 360 38 240-18 360-30 240-6 360 10v44H0z"
-      />
+      <path fill="var(--light-blue)" d="M0 70C180 20 360 10 560 50s400 90 600 50 240-70 280-80v160H0z" />
+      <path fill="var(--blue)" d="M0 105C200 60 400 55 600 90s420 70 600 35 200-55 240-60v115H0z" />
+      <path fill="var(--navy)" d="M0 135C220 100 420 100 620 125s400 45 580 20 210-35 240-40v75H0z" />
+      {into !== "navy" && (
+        <path fill={WAVE_FILL[into]} d="M0 160C240 140 440 140 640 155s400 25 560 12 200-20 240-22v35H0z" />
+      )}
     </svg>
   );
 }

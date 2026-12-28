@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Eyebrow, HalfSymbol, WaveDivider } from "@/components/brand/brand-elements";
+import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
 import { CONTACT_EMAIL, LOCATION, PHONES, WEBSITE, telHref } from "@/lib/site";
 import { Reveal } from "./reveal";
 
@@ -9,10 +9,10 @@ import { Reveal } from "./reveal";
 export function CtaSection() {
   return (
     <section id="contact" className="relative scroll-mt-20">
-      <WaveDivider className="text-navy" />
+      <TriWave />
       <div className="relative overflow-hidden bg-navy text-white">
         <HalfSymbol />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pt-16 pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16 md:px-6 md:pt-20">
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16 md:px-10 md:pt-20">
           <Reveal>
             <Eyebrow onDark>Work with us</Eyebrow>
             <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Join us as a student, a partner or a supporter</h2>

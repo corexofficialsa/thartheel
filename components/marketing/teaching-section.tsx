@@ -14,7 +14,7 @@ const ITEMS = [
 export function TeachingSection() {
   return (
     <section id="teaching" className="scroll-mt-20 bg-pale-blue/70 dark:bg-secondary/40">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-6 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10 md:py-24">
         <Reveal className="md:sticky md:top-24 md:self-start">
           <Eyebrow>How we teach</Eyebrow>
           <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Taught well, by people who are accountable</h2>

@@ -1,5 +1,5 @@
 import { ClipboardCheck, Ear, ListOrdered, ScrollText } from "lucide-react";
-import { Eyebrow, HalfSymbol, WaveDivider } from "@/components/brand/brand-elements";
+import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 
 const PILLARS = [
@@ -12,10 +12,10 @@ const PILLARS = [
 export function PathSection() {
   return (
     <section id="path" className="relative scroll-mt-20">
-      <WaveDivider className="text-navy" />
+      <TriWave />
       <div className="relative overflow-hidden bg-navy text-white">
         <HalfSymbol />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
+        <div className="relative mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
           <Reveal className="max-w-2xl">
             <Eyebrow onDark>The Mirqath Path</Eyebrow>
             <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Where we are going, and how</h2>
@@ -47,7 +47,7 @@ export function PathSection() {
           </ul>
         </div>
       </div>
-      <WaveDivider flip className="text-navy" />
+      <TriWave flip />
     </section>
   );
 }

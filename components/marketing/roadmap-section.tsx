@@ -1,4 +1,4 @@
-import { Eyebrow, HalfSymbol } from "@/components/brand/brand-elements";
+import { Eyebrow } from "@/components/brand/brand-elements";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
 
@@ -9,10 +9,11 @@ const PHASES = [
   { phase: "Phase 4", status: "Planned", title: "GCC expansion", text: "Online learning for Malayali communities in the GCC." },
 ];
 
-export function RoadmapSection() {
+export function RoadmapSection({ showHeading = true }: { showHeading?: boolean }) {
   return (
     <section id="roadmap" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
+        {showHeading && (
         <Reveal className="max-w-2xl">
           <Eyebrow>Roadmap</Eyebrow>
           <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Starting small, on purpose</h2>
@@ -20,8 +21,9 @@ export function RoadmapSection() {
             We are in the first phase now. The later phases are planned and have not started yet.
           </p>
         </Reveal>
+        )}
 
-        <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
+        <ol className={`relative ${showHeading ? "mt-12" : ""} grid gap-8 md:grid-cols-4 md:gap-6`}>
           <span aria-hidden className="absolute top-[0.6rem] right-0 left-0 hidden h-px bg-border md:block" />
           {PHASES.map((p, i) => {
             const now = p.status === "Now";
@@ -53,16 +55,6 @@ export function RoadmapSection() {
         </ol>
       </div>
 
-      <div className="relative overflow-hidden bg-navy text-white">
-        <HalfSymbol side="left" />
-        <Reveal className="relative mx-auto max-w-4xl px-4 py-16 text-center md:px-6 md:py-20">
-          <p className="eyebrow text-light-blue">Beyond the academy</p>
-          <p className="mt-5 text-xl leading-relaxed md:text-[1.75rem] md:leading-snug">
-            Mirqath aims to grow beyond classrooms into an institution that fully supports work in Qur&apos;an
-            recitation, Tajweed and memorization, and steps in where the need is seen.
-          </p>
-        </Reveal>
-      </div>
     </section>
   );
 }
