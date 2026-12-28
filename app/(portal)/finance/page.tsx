@@ -34,7 +34,7 @@ export default async function FinanceHomePage() {
         actions={<PrintButton />}
         className="print:hidden"
       />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3 sm:gap-4">
         <StatCard icon={Wallet} label="Fees due" value={feesDue ?? 0} href="/finance/ledger" />
         <StatCard icon={TrendingUp} label="Income this month" value={`${income.toFixed(0)} SAR`} />
         <StatCard icon={TrendingDown} label="Expenses this month" value={`${expense.toFixed(0)} SAR`} />

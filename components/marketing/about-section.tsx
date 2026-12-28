@@ -27,7 +27,7 @@ export function AboutSection() {
           <p className="mt-4 text-xl leading-relaxed font-medium md:text-2xl">
             Khatm and Hifz under qualified mentors, alongside existing Qur&apos;an study initiatives.
           </p>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+          <dl className="mt-8 grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))]">
             {FACTS.map((fact) => (
               <div key={fact.label} className="rounded-xl bg-background/80 p-4 dark:bg-card">
                 <fact.icon className="size-5 text-highlight" strokeWidth={1.5} />

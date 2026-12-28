@@ -1,17 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays, ScrollText, UsersRound } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardCheck, ScrollText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArchOutline } from "@/components/brand/brand-elements";
 import { arabicFont } from "@/lib/fonts";
 import { LOCATION, RUN_BY } from "@/lib/site";
+import { HeroArch } from "./hero-arch";
 
 const FACTS = [
   { icon: CalendarDays, text: "Online, Sunday to Wednesday" },
-  { icon: UsersRound, text: "At most 6 learners in each halqa" },
+  { icon: ClipboardCheck, text: "Progress recorded every day" },
   { icon: ScrollText, text: "Every teacher holds a valid Ijazah" },
 ];
 
@@ -24,7 +23,7 @@ export function HeroSection() {
             {RUN_BY} · {LOCATION}
           </p>
 
-          <p dir="rtl" lang="ar" className={`${arabicFont.className} mt-6 text-2xl leading-normal text-highlight md:text-3xl`}>
+          <p dir="rtl" lang="ar" className={`${arabicFont.className} mt-6 text-left text-2xl leading-normal text-highlight md:text-3xl`}>
             أكاديمية مرقات للقرآن
           </p>
 
@@ -63,7 +62,7 @@ export function HeroSection() {
             </Link>
           </p>
 
-          <ul className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-3 sm:gap-6">
+          <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-4 border-t border-border pt-6 sm:gap-6">
             {FACTS.map((fact) => (
               <li key={fact.text} className="flex items-start gap-3 text-sm leading-snug">
                 <fact.icon className="mt-0.5 size-4 shrink-0 text-highlight" strokeWidth={1.5} />
@@ -73,31 +72,9 @@ export function HeroSection() {
           </ul>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
-          className="relative mx-auto w-full max-w-sm md:max-w-none"
-        >
-          {/* The brand arch: the photo sits inside it, with a thin outline arch offset behind. */}
-          <div className="absolute inset-x-6 -top-6 bottom-6 -z-10 rounded-t-full bg-pale-blue dark:bg-secondary" />
-          <ArchOutline className="-right-4 -bottom-4 left-4 top-4 text-light-blue" />
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full shadow-lifted">
-            <Image
-              src="/hero-quran-stand.jpg"
-              alt="An open Qur'an resting on a wooden rehal stand"
-              fill
-              priority
-              sizes="(min-width: 768px) 38vw, 90vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent" />
-            <p className="absolute inset-x-0 bottom-0 px-7 pb-7 text-sm leading-relaxed text-white">
-              <span className="block font-display text-base tracking-[0.08em]">Small halqas</span>
-              <span className="text-light-blue">So every learner is heard and corrected.</span>
-            </p>
-          </div>
-        </motion.div>
+        <div className="pb-6 md:pb-0">
+          <HeroArch />
+        </div>
       </div>
     </section>
   );

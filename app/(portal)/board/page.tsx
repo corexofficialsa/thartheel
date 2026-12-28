@@ -28,7 +28,7 @@ export default async function BoardHomePage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Board overview" description="A brief on everything happening across the academy." />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3 sm:gap-4">
         <StatCard icon={Users} label="Active teachers" value={teacherCount ?? 0} href="/board/teachers" />
         <StatCard icon={GraduationCap} label="Active students" value={studentCount ?? 0} href="/board/students" />
         <StatCard icon={BookOpen} label="Classrooms" value={classroomCount ?? 0} href="/board/classrooms" />

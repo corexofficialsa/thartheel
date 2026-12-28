@@ -47,10 +47,10 @@ export function FeaturesSection() {
           <p className="mt-4 max-w-[40ch] text-muted-foreground">One calm portal for students, teachers, and admins.</p>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2">
+        <div className="grid gap-x-8 grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]">
           {FEATURES.map((feature, i) => (
             <Reveal key={feature.title} delay={(i % 2) * 0.08}>
-              <div className="h-full border-t border-border py-7 sm:pr-8">
+              <div className="h-full border-t border-border py-7">
                 <feature.icon className="size-6 text-highlight" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg font-semibold">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>

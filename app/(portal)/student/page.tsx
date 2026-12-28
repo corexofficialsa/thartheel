@@ -63,7 +63,7 @@ export default async function StudentHomePage() {
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Student portal" title={<>Assalamu Alaikum, {profile.name.split(" ")[0]}</>} description={<>Here&apos;s your progress at a glance.</>} />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3 sm:gap-4">
         <StatCard icon={Flame} label="Attendance streak" value={streak} suffix={streak === 1 ? " day" : " days"} />
         <StatCard icon={CalendarCheck} label="Attendance this month" value={attendanceCount ?? 0} />
         <StatCard icon={ClipboardList} label="Homework pending" value={pendingCount} />

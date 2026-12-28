@@ -18,7 +18,7 @@ export function ValuesSection() {
         <Eyebrow>Our values</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Growing with responsibility</h2>
       </Reveal>
-      <ul className="mt-12 grid border-t border-light-blue sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid border-t border-light-blue grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         {VALUES.map((value, i) => (
           <Reveal as="li" key={value.title} delay={(i % 3) * 0.06} className="border-b border-light-blue py-7 sm:pr-8">
             <h3 className="text-xl font-semibold">{value.title}</h3>

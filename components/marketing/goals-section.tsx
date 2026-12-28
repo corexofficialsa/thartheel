@@ -17,7 +17,7 @@ export function GoalsSection() {
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">Five goals, in order</h2>
       </Reveal>
 
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))]">
         {GOALS.map((goal, i) => (
           <Reveal as="li" key={goal.title} delay={i * 0.06} className="flex flex-col bg-background p-6">
               <span className="text-sm font-semibold text-highlight tabular-nums">0{i + 1}</span>

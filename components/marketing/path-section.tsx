@@ -36,7 +36,7 @@ export function PathSection() {
             </Reveal>
           </div>
 
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
             {PILLARS.map((pillar, i) => (
               <Reveal as="li" key={pillar.title} delay={i * 0.06} className="bg-navy p-6">
                 <pillar.icon className="size-6 text-light-blue" strokeWidth={1.5} />

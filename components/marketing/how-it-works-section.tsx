@@ -30,7 +30,7 @@ export function HowItWorksSection() {
         </h2>
       </Reveal>
 
-      <div className="mt-14 grid gap-10 md:grid-cols-3">
+      <div className="mt-14 grid gap-10 grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]">
         {STEPS.map((item, i) => (
           <Reveal key={item.step} delay={i * 0.1} className="relative border-t-2 border-light-blue pt-6">
             <span className="text-sm font-semibold text-highlight tabular-nums">{item.step}</span>

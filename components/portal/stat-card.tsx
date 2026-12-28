@@ -27,9 +27,9 @@ export function StatCard({
         className
       )}
     >
-      <CardContent className="flex h-full flex-col justify-between gap-4 sm:gap-6">
+      <CardContent className="flex h-full flex-col justify-between gap-4 @[14rem]/card:gap-6">
         <div className="flex items-center justify-between gap-2 text-muted-foreground">
-          <span className="flex min-w-0 items-center gap-2 text-[0.8rem] sm:text-sm">
+          <span className="flex min-w-0 items-center gap-2 text-[0.8rem] @[14rem]/card:text-sm">
             <Icon className="size-4 shrink-0" />
             {label}
           </span>
@@ -37,7 +37,7 @@ export function StatCard({
             <ArrowUpRight className="size-4 opacity-0 transition-all duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:opacity-100" />
           )}
         </div>
-        <p className="font-heading text-[2rem] leading-none font-normal tracking-[-0.02em] sm:text-[2.5rem]">
+        <p className="font-heading text-[2rem] leading-none font-medium tracking-[-0.02em] @[14rem]/card:text-[2.5rem]">
           {typeof value === "number" ? <AnimatedNumber value={value} suffix={suffix} /> : value}
         </p>
       </CardContent>

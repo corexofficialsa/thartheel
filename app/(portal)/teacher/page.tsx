@@ -69,7 +69,7 @@ export default async function TeacherHomePage() {
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Teacher portal" title={<>Assalamu Alaikum, {profile.name.split(" ")[0]}</>} description="Your classrooms, attendance, and homework at a glance." />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3 sm:gap-4">
         <StatCard icon={BookOpen} label="Classrooms" value={classroomIds.length} href="/teacher/classrooms" />
         <StatCard icon={ClipboardList} label="Submissions to grade" value={ungradedCount} href="/teacher/homework" />
         <StatCard

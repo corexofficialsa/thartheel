@@ -87,7 +87,7 @@ export default async function StudentRegistrationsPage() {
                               <summary className="cursor-pointer text-primary underline-offset-4 hover:underline">
                                 View answers
                               </summary>
-                              <dl className="mt-2 grid w-72 grid-cols-[auto_1fr] gap-x-3 gap-y-1 whitespace-normal">
+                              <dl className="mt-2 grid w-72 max-w-[calc(100vw-4rem)] grid-cols-[auto_1fr] gap-x-3 gap-y-1 whitespace-normal">
                                 <dt className="text-muted-foreground">Gender</dt>
                                 <dd className="capitalize">{row.gender ?? "—"}</dd>
                                 <dt className="text-muted-foreground">Address</dt>

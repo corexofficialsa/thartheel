@@ -21,7 +21,7 @@ export function TeachingSection() {
           <p className="mt-4 max-w-[40ch] text-muted-foreground">Small groups, qualified mentors and records you can check.</p>
         </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))]">
           {ITEMS.map((item, i) => (
             <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className="rounded-xl bg-background p-6 dark:bg-card">
               <item.icon className="size-6 text-highlight" strokeWidth={1.5} />

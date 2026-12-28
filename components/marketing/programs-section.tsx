@@ -109,8 +109,8 @@ export function ProgramsSection() {
 
       <ol className="mt-12 space-y-6">
         {LEVELS.map((lvl, i) => (
-          <Reveal as="li" key={lvl.number} delay={i * 0.06} className="rounded-2xl border border-border p-6 md:p-10">
-            <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+          <Reveal as="li" key={lvl.number} delay={i * 0.06} className="@container rounded-2xl border border-border p-6 md:p-10">
+            <div className="grid gap-8 @3xl:grid-cols-[0.8fr_1.2fr] @3xl:gap-12">
               <div>
                 <div className="flex items-center gap-4">
                   <span className="flex size-14 shrink-0 items-center justify-center rounded-t-full bg-navy text-2xl font-semibold text-white dark:bg-primary dark:text-primary-foreground">
@@ -127,7 +127,7 @@ export function ProgramsSection() {
                   <StatusTag status={statusOf(lvl.programKey)} />
                 </div>
               </div>
-              <ul className="grid gap-x-8 gap-y-5 self-start sm:grid-cols-2">
+              <ul className="grid gap-x-8 gap-y-5 self-start grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
                 {lvl.details.map((d) => (
                   <li key={d.title} className="border-l-2 border-light-blue pl-4">
                     <p className="font-semibold">{d.title}</p>
@@ -149,12 +149,12 @@ export function ProgramsSection() {
               <h3 className="mt-1 text-2xl font-semibold">Two paths</h3>
             </div>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
             {ADVANCED_PATHS.map((path) => (
-              <div key={path.title} className="flex flex-col rounded-xl bg-background p-6 dark:bg-card">
+              <div key={path.title} className="@container flex flex-col rounded-xl bg-background p-6 dark:bg-card">
                 <h4 className="text-xl font-semibold">{path.title}</h4>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{path.text}</p>
-                <div className="mt-5 space-y-2">
+                <div className="mt-5 flex flex-col gap-2 @sm:flex-row @sm:items-center @sm:justify-between">
                   <ProgramName programKey={path.programKey} />
                   <StatusTag status={statusOf(path.programKey, path.planned)} />
                 </div>
