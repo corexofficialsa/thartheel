@@ -16,6 +16,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import type { UnreadCounts } from "@/lib/notifications/counts";
+import { TriWave } from "@/components/brand/brand-elements";
 import { ayahFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import { getActiveHref, getNavItems, ROLE_LABEL } from "./nav-config";
@@ -33,14 +34,14 @@ export function AppSidebar({ role, unread }: { role: UserRole; unread: UnreadCou
         <Link href={items[0]?.href ?? "/"} className="flex items-center gap-3">
           <LogoMark className="size-10" />
           <span className="flex flex-col leading-tight">
-            <span className="font-heading text-[1.05rem] font-medium tracking-[-0.01em]">Mirqath</span>
-            <span className="text-xs text-muted-foreground">Quran Academy</span>
+            <span className="font-display text-[1.05rem] text-navy dark:text-white">Mirqath</span>
+            <span className="font-display text-[0.7rem] text-highlight">Quran Academy</span>
           </span>
         </Link>
       </SidebarHeader>
       <SidebarContent className="px-2">
         <SidebarGroup>
-          <SidebarGroupLabel className="px-3 text-[11px] font-medium tracking-[0.08em] text-muted-foreground/80 uppercase">
+          <SidebarGroupLabel className="eyebrow px-3 text-[11px] text-highlight">
             {ROLE_LABEL[role]} portal
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -69,10 +70,11 @@ export function AppSidebar({ role, unread }: { role: UserRole; unread: UnreadCou
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="px-5 pb-6">
+      <SidebarFooter className="relative px-5 pb-28">
         <p dir="rtl" lang="ar" className={cn(ayahFont.className, "text-right text-base leading-loose text-muted-foreground/70")}>
           وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا
         </p>
+        <TriWave className="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-40 md:h-20 dark:opacity-60" />
       </SidebarFooter>
     </Sidebar>
   );

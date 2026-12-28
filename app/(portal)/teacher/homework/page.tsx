@@ -290,7 +290,7 @@ export default async function TeacherHomeworkPage({ searchParams }: { searchPara
             <div className="flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
                 <div
-                  className={cn("h-full rounded-full", percent === 100 ? "bg-emerald-500" : "bg-primary")}
+                  className={cn("h-full rounded-full", percent === 100 ? "bg-navy dark:bg-white" : "bg-blue")}
                   style={{ width: `${percent}%` }}
                 />
               </div>

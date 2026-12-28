@@ -56,7 +56,7 @@ export function TopBar({
     <header className="sticky top-0 z-30 flex h-14 print:hidden items-center justify-between border-b border-border/60 bg-background/95 px-4 md:bg-background/80 md:px-8 md:backdrop-blur-md">
       <Link href={`/${role}`} className="flex items-center gap-2.5 md:hidden" aria-label="Mirqath — portal home">
         <LogoMark className="size-7" />
-        <span className="font-heading text-[1.05rem] font-medium tracking-[-0.01em]">Mirqath</span>
+        <span className="font-display text-[1.05rem] text-navy dark:text-white">Mirqath</span>
       </Link>
       <span className="hidden text-sm text-muted-foreground md:block">{ROLE_LABEL[role]} portal</span>
       <div className="flex items-center gap-1">

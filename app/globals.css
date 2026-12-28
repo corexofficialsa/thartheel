@@ -336,11 +336,14 @@
   [data-slot="select-trigger"],
   [data-slot="tabs-trigger"],
   [data-slot="dropdown-menu-item"],
+  [data-slot="dropdown-menu-trigger"],
+  [data-slot="popover-trigger"],
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]),
   select {
     min-height: 44px;
   }
-  [data-slot="button"][data-size^="icon"] {
+  [data-slot="button"][data-size^="icon"],
+  [data-slot="dropdown-menu-trigger"] {
     min-width: 44px;
   }
   input,
@@ -396,4 +399,11 @@ body {
 /* A long Malayalam word must never push a heading past a phone screen. */
 :lang(ml) :is(h1, h2, h3) {
   overflow-wrap: anywhere;
+}
+
+/* Portal: cards are slightly see-through so the faint brand backdrop
+   (logo, arches, wave) shows behind them. */
+[data-portal] [data-slot="card"] {
+  background: color-mix(in oklab, var(--card) 90%, transparent);
+  backdrop-filter: blur(6px);
 }

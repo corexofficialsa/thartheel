@@ -89,7 +89,7 @@ export default async function FinanceLedgerPage() {
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border bg-card p-4">
               <p className="text-xs text-muted-foreground">Total credit (money in)</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{sar(totalCredit)}</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums text-blue dark:text-light-blue">{sar(totalCredit)}</p>
             </div>
             <div className="rounded-xl border bg-card p-4">
               <p className="text-xs text-muted-foreground">Total debit (money out)</p>

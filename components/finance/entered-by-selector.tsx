@@ -21,7 +21,7 @@ export function EnteredBySelector({ current }: { current: EnteredBy | null }) {
     <div
       className={cn(
         "flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-sm print:hidden",
-        !current && "border-amber-500/60 bg-amber-500/10"
+        !current && "border-highlight/60 bg-pale-blue dark:bg-blue/15"
       )}
     >
       <UserRound className="size-4 text-muted-foreground" />

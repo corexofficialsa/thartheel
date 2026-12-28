@@ -82,7 +82,7 @@ export default async function TeacherHomePage() {
 
       {perClassroom.length > 0 && (
         <div className="space-y-3">
-          <h2 className="font-heading text-2xl font-normal tracking-[-0.015em]">Today&apos;s attendance</h2>
+          <h2 className="font-display text-2xl text-navy dark:text-white">Today&apos;s attendance</h2>
           <div className="grid gap-4 lg:grid-cols-2">
             {perClassroom.map((c) => (
               <Card key={c.id}>

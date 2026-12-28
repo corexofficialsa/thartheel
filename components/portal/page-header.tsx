@@ -1,7 +1,8 @@
+import { WaveLine } from "@/components/brand/portal-backdrop";
 import { cn } from "@/lib/utils";
 
 // The one page title treatment for every portal page: a serif display
-// heading, an optional small eyebrow above it, a measured-width description,
+// heading in the brand font (Mirqath Display), a tri-colour wave line, an optional small eyebrow above it, a measured-width description,
 // and an optional actions slot aligned to the right on wide screens.
 export function PageHeader({
   title,
@@ -20,15 +21,16 @@ export function PageHeader({
     <header className={cn("flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="min-w-0">
         {eyebrow && (
-          <p className="mb-2 flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            <span aria-hidden className="h-px w-5 bg-highlight" />
+          <p className="eyebrow mb-3 flex items-center gap-3 text-highlight">
+            <span aria-hidden className="h-px w-8 bg-highlight" />
             {eyebrow}
           </p>
         )}
-        <h1 className="font-heading text-[2rem] leading-[1.1] font-normal tracking-[-0.02em] md:text-[2.5rem]">
+        <h1 className="font-display text-[1.85rem] leading-[1.08] text-navy md:text-[2.5rem] dark:text-white">
           {title}
         </h1>
-        {description && <p className="mt-2 max-w-[62ch] text-[0.95rem] text-muted-foreground">{description}</p>}
+        <WaveLine className="mt-3 h-3.5 w-24" />
+        {description && <p className="mt-3 max-w-[62ch] text-[0.95rem] text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </header>
