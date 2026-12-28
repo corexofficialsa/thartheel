@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DisplayText } from "@/components/brand/display-text";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { levelsFor, program, statusOf } from "@/lib/marketing/levels";
@@ -30,7 +31,7 @@ export function LevelsDetail() {
                 <p className="eyebrow mt-6 text-highlight">
                   {t.levels.levelWord} {lvl.number} · {lvl.level}
                 </p>
-                <h2 className="mt-3 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{lvl.title}</h2>
+                <h2 className="mt-3 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{lvl.title}</DisplayText></h2>
                 <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">{lvl.summary}</p>
                 {lvl.programKey && (
                   <div className="mt-6 space-y-3">
@@ -66,7 +67,7 @@ export function LevelsDetail() {
                       className="@container relative overflow-hidden rounded-2xl bg-background p-8 dark:bg-card"
                     >
                       <span aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full border border-light-blue" />
-                      <h3 className="font-display text-3xl">{path.title}</h3>
+                      <h3 className="font-display text-3xl"><DisplayText>{path.title}</DisplayText></h3>
                       <p className="mt-4 max-w-[44ch] leading-relaxed text-muted-foreground">{path.text}</p>
                       <div className="mt-8 flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
                         <ProgramName programKey={path.programKey} />

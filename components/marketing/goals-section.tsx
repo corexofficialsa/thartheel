@@ -1,6 +1,7 @@
 "use client";
 
 import { Eyebrow } from "@/components/brand/brand-elements";
+import { DisplayText } from "@/components/brand/display-text";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
 
@@ -12,7 +13,7 @@ export function GoalsSection() {
     <section className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
         <Eyebrow>{t.goals.eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.goals.title}</h2>
+        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.goals.title}</DisplayText></h2>
       </Reveal>
 
       <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))]">

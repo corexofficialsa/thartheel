@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DisplayText } from "@/components/brand/display-text";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { levelsFor, statusOf } from "@/lib/marketing/levels";
@@ -17,7 +18,7 @@ export function ProgramsSection({ showHeading = true }: { showHeading?: boolean 
       {showHeading && (
         <Reveal className="max-w-2xl">
           <Eyebrow>{t.levels.eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.levels.title}</h2>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.levels.title}</DisplayText></h2>
           <p className="mt-4 max-w-[58ch] text-muted-foreground">{t.levels.intro}</p>
         </Reveal>
       )}

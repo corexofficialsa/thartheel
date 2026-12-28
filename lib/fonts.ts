@@ -26,3 +26,13 @@ export const ayahFont = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   weight: ["500", "600", "700"],
 });
+
+// Brand Guide: ML-TA Anandhi for Malayalam headings. It is an older,
+// non-Unicode font (Malayalam letters on English keys), so headings are
+// converted with lib/i18n/ml-anandhi.ts before they are shown in it.
+export const anandhiFont = localFont({
+  src: "../app/fonts/MLTAAnandhi.ttf",
+  display: "swap",
+  preload: false,
+  fallback: ["sans-serif"],
+});

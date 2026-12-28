@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DisplayText } from "@/components/brand/display-text";
 import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
@@ -19,7 +20,7 @@ export function CtaSection() {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16 md:px-10 md:pt-20">
           <Reveal>
             <Eyebrow onDark>{t.cta.eyebrow}</Eyebrow>
-            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.cta.title}</h2>
+            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.cta.title}</DisplayText></h2>
             <p className="mt-4 max-w-[52ch] leading-relaxed text-light-blue">
               {t.cta.body}
             </p>

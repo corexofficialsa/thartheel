@@ -1,6 +1,7 @@
 "use client";
 
 import { Eyebrow } from "@/components/brand/brand-elements";
+import { DisplayText } from "@/components/brand/display-text";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
 
@@ -13,7 +14,7 @@ export function ValuesSection() {
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
       <Reveal className="max-w-2xl">
         <Eyebrow>{t.values.eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.values.title}</h2>
+        <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.values.title}</DisplayText></h2>
       </Reveal>
       <ul className="mt-12 grid border-t border-light-blue grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         {VALUES.map((value, i) => (

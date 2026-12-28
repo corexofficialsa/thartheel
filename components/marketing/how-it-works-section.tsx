@@ -1,6 +1,7 @@
 "use client";
 
 import { Eyebrow } from "@/components/brand/brand-elements";
+import { DisplayText } from "@/components/brand/display-text";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
 
@@ -14,7 +15,7 @@ export function HowItWorksSection() {
       <Reveal className="max-w-2xl">
         <Eyebrow>{t.steps.eyebrow}</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">
-          {t.steps.title}
+          <DisplayText>{t.steps.title}</DisplayText>
         </h2>
       </Reveal>
 

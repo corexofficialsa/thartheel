@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { DisplayText } from "@/components/brand/display-text";
 import { CONTACT_EMAIL, FAQ_UPDATED, formatLongDate } from "@/lib/site";
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
@@ -30,7 +31,7 @@ export function FaqSection({ showHeading = true }: { showHeading?: boolean }) {
         {showHeading && (
         <Reveal className="md:sticky md:top-24 md:self-start">
           <Eyebrow>{t.faq.eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.faq.title}</h2>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.faq.title}</DisplayText></h2>
           <p className="mt-4 text-sm text-muted-foreground">{t.faq.updated} {formatLongDate(FAQ_UPDATED)}</p>
         </Reveal>
         )}

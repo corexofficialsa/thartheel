@@ -1,6 +1,7 @@
 "use client";
 
 import { Laptop, MapPin, UsersRound } from "lucide-react";
+import { DisplayText } from "@/components/brand/display-text";
 import { Eyebrow } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
@@ -15,7 +16,7 @@ export function AboutSection() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
         <Reveal>
           <Eyebrow>{t.about.eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.about.title}</h2>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.about.title}</DisplayText></h2>
           <p className="mt-5 max-w-[56ch] leading-relaxed text-muted-foreground">
             {t.about.body}
           </p>

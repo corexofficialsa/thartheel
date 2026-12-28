@@ -1,5 +1,6 @@
 import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
 import { cn } from "@/lib/utils";
+import { DisplayText } from "@/components/brand/display-text";
 import { Reveal } from "./reveal";
 
 // Inner-page header. Each page picks its own tone and art, so no two pages
@@ -42,7 +43,7 @@ export function PageHero({
       >
         <Reveal>
           <Eyebrow onDark={navy}>{eyebrow}</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.02]">{title}</h1>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.02]"><DisplayText>{title}</DisplayText></h1>
           {intro && (
             <p className={cn("mt-6 max-w-[54ch] text-lg leading-relaxed", navy ? "text-light-blue" : "text-muted-foreground")}>
               {intro}

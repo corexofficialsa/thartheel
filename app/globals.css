@@ -369,7 +369,7 @@ body {
   line-height: 1.25;
 }
 :lang(ml) h1.font-display {
-  font-size: clamp(2.1rem, 6.5vw, 5.25rem);
+  font-size: clamp(2.6rem, 9vw, 6rem);
 }
 :lang(ml) p,
 :lang(ml) li {

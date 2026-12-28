@@ -1,6 +1,7 @@
 "use client";
 
 import { ClipboardCheck, Ear, ListOrdered, ScrollText } from "lucide-react";
+import { DisplayText } from "@/components/brand/display-text";
 import { Eyebrow, HalfSymbol, TriWave } from "@/components/brand/brand-elements";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
@@ -19,7 +20,7 @@ export function PathSection() {
         <div className="relative mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
           <Reveal className="max-w-2xl">
             <Eyebrow onDark>{t.path.eyebrow}</Eyebrow>
-            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.path.title}</h2>
+            <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.path.title}</DisplayText></h2>
           </Reveal>
 
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">

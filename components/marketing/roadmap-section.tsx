@@ -1,6 +1,7 @@
 "use client";
 
 import { Eyebrow } from "@/components/brand/brand-elements";
+import { DisplayText } from "@/components/brand/display-text";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
 import { useCopy } from "@/components/i18n/lang-provider";
@@ -20,7 +21,7 @@ export function RoadmapSection({ showHeading = true }: { showHeading?: boolean }
         {showHeading && (
         <Reveal className="max-w-2xl">
           <Eyebrow>{t.roadmap.eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]">{t.roadmap.title}</h2>
+          <h2 className="mt-4 font-display text-[2rem] leading-[1.1] md:text-[2.75rem]"><DisplayText>{t.roadmap.title}</DisplayText></h2>
           <p className="mt-4 max-w-[56ch] text-muted-foreground">
             {t.roadmap.intro}
           </p>

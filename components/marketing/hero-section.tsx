@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { DisplayText } from "@/components/brand/display-text";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarDays, ClipboardCheck, ScrollText, UsersRound } from "lucide-react";
@@ -68,9 +69,9 @@ export function HeroSection() {
           {...rise(0.16)}
           className="mt-3 font-display text-[clamp(2.75rem,8.5vw,7.25rem)] leading-[0.95] text-navy dark:text-white"
         >
-          {t.hero.titleTop}
+          <DisplayText>{t.hero.titleTop}</DisplayText>
           <br />
-          {t.hero.titleBottom}
+          <DisplayText>{t.hero.titleBottom}</DisplayText>
         </motion.h1>
 
         <motion.p {...rise(0.28)} className="mt-8 text-lg font-medium text-highlight md:text-2xl">
