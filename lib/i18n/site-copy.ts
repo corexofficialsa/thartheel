@@ -24,7 +24,7 @@ const en = {
     switchTo: "മലയാളം",
     switchLabel: "Read this site in Malayalam",
   },
-  runBy: "Run by the RICC Youth Wing",
+  runBy: "Run by RICC Youth",
   location: "Riyadh, Saudi Arabia",
   hero: {
     titleTop: "Quality",
@@ -45,7 +45,7 @@ const en = {
     facts: [
       { label: "Based in", text: "Riyadh, Saudi Arabia" },
       { label: "Online classes", text: "Sunday to Wednesday" },
-      { label: "Run by", text: "The RICC Youth Wing" },
+      { label: "Run by", text: "RICC Youth" },
     ],
   },
   goals: {
@@ -178,7 +178,7 @@ const en = {
   },
   pages: {
     aboutEyebrow: "About us",
-    aboutIntro: "A Qur'an education initiative giving learners structured, hands-on training in correct recitation. Run by the RICC Youth Wing.",
+    aboutIntro: "A Qur'an education initiative giving learners structured, hands-on training in correct recitation. Run by RICC Youth.",
     contactEyebrow: "Contact",
     contactTitle: "Work with us",
     contactIntro: "We welcome learners, parents, sponsors and Qur'anic initiatives. Call, email, or register below.",
@@ -213,7 +213,7 @@ const ml: SiteCopy = {
     switchTo: "English",
     switchLabel: "Read this site in English",
   },
-  runBy: "RICC യൂത്ത് വിങ്ങിന്റെ നേതൃത്വത്തിൽ",
+  runBy: "RICC യൂത്തിന്റെ നേതൃത്വത്തിൽ",
   location: "റിയാദ്, സൗദി അറേബ്യ",
   hero: {
     titleTop: "എണ്ണത്തേക്കാൾ",
@@ -239,7 +239,7 @@ const ml: SiteCopy = {
     facts: [
       { label: "ആസ്ഥാനം", text: "റിയാദ്, സൗദി അറേബ്യ" },
       { label: "ഓൺലൈൻ ക്ലാസുകൾ", text: "ഞായർ മുതൽ ബുധൻ വരെ" },
-      { label: "നടത്തിപ്പ്", text: "RICC യൂത്ത് വിങ്" },
+      { label: "നടത്തിപ്പ്", text: "RICC യൂത്ത്" },
     ],
   },
   goals: {
@@ -379,7 +379,7 @@ const ml: SiteCopy = {
   pages: {
     aboutEyebrow: "ഞങ്ങളെക്കുറിച്ച്",
     aboutIntro:
-      "ശരിയായ പാരായണത്തിൽ പഠിതാക്കൾക്ക് ചിട്ടയായതും പ്രായോഗികവുമായ പരിശീലനം നൽകുന്ന ഒരു ഖുർആൻ വിദ്യാഭ്യാസ സംരംഭം. RICC യൂത്ത് വിങ്ങിന്റെ നേതൃത്വത്തിൽ പ്രവർത്തിക്കുന്നു.",
+      "ശരിയായ പാരായണത്തിൽ പഠിതാക്കൾക്ക് ചിട്ടയായതും പ്രായോഗികവുമായ പരിശീലനം നൽകുന്ന ഒരു ഖുർആൻ വിദ്യാഭ്യാസ സംരംഭം. RICC യൂത്തിന്റെ നേതൃത്വത്തിൽ പ്രവർത്തിക്കുന്നു.",
     contactEyebrow: "ബന്ധപ്പെടുക",
     contactTitle: "ഞങ്ങളോടൊപ്പം ചേരുക",
     contactIntro:

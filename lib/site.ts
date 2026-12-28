@@ -13,7 +13,7 @@ export function formatLongDate(iso: string) {
 export const WEBSITE = "www.mirqath.com";
 export const PHONES = ["+966 575425404", "+966 575367393"] as const;
 export const LOCATION = "Riyadh, Saudi Arabia";
-export const RUN_BY = "Run by the RICC Youth Wing";
+export const RUN_BY = "Run by RICC Youth";
 
 export function telHref(phone: string) {
   return `tel:${phone.replace(/\s+/g, "")}`;

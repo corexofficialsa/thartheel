@@ -29,7 +29,7 @@ const fontAnek = Anek_Malayalam({
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://") ? process.env.NEXT_PUBLIC_APP_URL : "https://www.mirqath.com";
 const DESCRIPTION =
-  "Mirqath Quran Academy gives learners structured, hands-on training in correct recitation: Makhraj, Tajweed, recitation and Khatm, with qualified teachers who hold a valid Ijazah. Online, Sunday to Wednesday. Run by the RICC Youth Wing, Riyadh.";
+  "Mirqath Quran Academy gives learners structured, hands-on training in correct recitation: Makhraj, Tajweed, recitation and Khatm, with qualified teachers who hold a valid Ijazah. Online, Sunday to Wednesday. Run by RICC Youth, Riyadh.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

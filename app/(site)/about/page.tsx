@@ -10,7 +10,7 @@ import { getCopy } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mirqath Quran Academy: a Qur'an education initiative in Riyadh, run by the RICC Youth Wing. Our vision, mission and values.",
+    "Mirqath Quran Academy: a Qur'an education initiative in Riyadh, run by RICC Youth. Our vision, mission and values.",
 };
 
 export default async function AboutPage() {
