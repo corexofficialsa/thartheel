@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import type { JoinClassroomResult } from "@/lib/classroom/actions";
 
@@ -22,7 +23,20 @@ function normalizeMeetingLink(link: string) {
 
 type Notice = { message: string; href?: string; linkLabel?: string };
 
-export function JoinClassroomButton({ classroomId, label = "Join Classroom" }: { classroomId: string; label?: string }) {
+// recordedText / refresh: the admin's "Visit halaqa" button says what it
+// logged and reloads the page so the new row shows in the visit record.
+export function JoinClassroomButton({
+  classroomId,
+  label = "Join Classroom",
+  recordedText = "Attendance recorded.",
+  refresh = false,
+}: {
+  classroomId: string;
+  label?: string;
+  recordedText?: string;
+  refresh?: boolean;
+}) {
+  const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [openLink, setOpenLink] = useState<string | null>(null);
@@ -72,6 +86,9 @@ export function JoinClassroomButton({ classroomId, label = "Join Classroom" }: {
       return;
     }
 
+    // Recorded even when the link below turns out to be missing.
+    if (refresh) router.refresh();
+
     const meetingLink = result.meetingLink ? normalizeMeetingLink(result.meetingLink) : null;
     if (!meetingLink) {
       setNotice({
@@ -96,7 +113,7 @@ export function JoinClassroomButton({ classroomId, label = "Join Classroom" }: {
       </Button>
       {openLink && (
         <p className="text-xs text-muted-foreground">
-          Attendance recorded.{" "}
+          {recordedText}{" "}
           <a href={openLink} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">
             Open the class
           </a>{" "}

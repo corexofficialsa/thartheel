@@ -22,6 +22,19 @@ export function formatDate(value: string | Date | null | undefined): string {
   return dateFmt.format(new Date(value));
 }
 
+const timeFmt = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: TZ });
+
+/** Time of day in academy time, e.g. "7:35 pm". */
+export function formatTime(value: string | Date | null | undefined): string {
+  if (!value) return "—";
+  return timeFmt.format(new Date(value));
+}
+
+/** Today's calendar date in academy time, "2026-12-30". */
+export function riyadhToday(): string {
+  return isoToRiyadhInput(new Date().toISOString()).slice(0, 10);
+}
+
 export function formatDateTime(value: string | Date | null | undefined): string {
   if (!value) return "—";
   return dateTimeFmt.format(new Date(value));

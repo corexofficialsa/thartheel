@@ -51,6 +51,7 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { href: "/admin/students", label: "Students", icon: GraduationCap, primary: true },
     { href: "/admin/teachers", label: "Teachers", icon: Users },
     { href: "/admin/classrooms", label: "Classrooms", icon: BookOpen, primary: true },
+    { href: "/admin/halaqa-visits", label: "Halaqa visits", icon: ClipboardCheck },
     { href: "/admin/registrations/student", label: "Student Reg", icon: UserPlus, primary: true },
     { href: "/admin/registrations/teacher", label: "Teacher Reg", icon: UserCog },
     { href: "/admin/fees", label: "Fees", icon: Wallet },

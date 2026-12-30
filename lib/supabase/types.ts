@@ -139,6 +139,19 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      class_entries: {
+        Row: {
+          id: string;
+          classroom_id: string | null;
+          classroom_name: string;
+          user_id: string;
+          role: UserRole;
+          entered_at: string;
+        };
+        Insert: never; // written only via the join_classroom() RPC
+        Update: never;
+        Relationships: [];
+      };
       homework: {
         Row: {
           id: string;
