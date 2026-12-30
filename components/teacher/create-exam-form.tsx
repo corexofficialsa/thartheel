@@ -25,7 +25,7 @@ export function CreateExamForm({ classrooms }: { classrooms: { id: string; name:
       </Select>
       <Input name="title" placeholder="Exam title" required />
       <Input name="examType" placeholder="Type (e.g. Tajweed oral)" required />
-      <Input name="scheduledAt" type="datetime-local" required />
+      <Input name="scheduledAt" type="datetime-local" required aria-label="Exam date and time (Saudi time)" title="Saudi time" />
       {state?.error && <p className="text-sm text-destructive sm:col-span-4">{state.error}</p>}
       <Button type="submit" disabled={isPending}>
         {isPending ? "Scheduling..." : "Schedule exam"}

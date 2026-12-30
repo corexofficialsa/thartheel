@@ -31,7 +31,7 @@ export function CreateHomeworkForm({ classrooms }: { classrooms: { id: string; n
         </Select>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="dueDate">Due date</Label>
+        <Label htmlFor="dueDate">Due date (Saudi time)</Label>
         <Input id="dueDate" name="dueDate" type="datetime-local" required />
       </div>
       <div className="space-y-2 sm:col-span-2">

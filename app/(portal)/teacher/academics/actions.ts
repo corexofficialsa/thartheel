@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { riyadhInputToIso } from "@/lib/format-date";
 import { getCurrentProfile } from "@/lib/auth/session";
 import type { DeleteResult } from "@/components/common/confirm-delete-button";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -71,13 +72,15 @@ export async function createExam(_prevState: ActionState, formData: FormData): P
   if (typeof title !== "string" || !title.trim()) return { error: "Enter a title." };
   if (typeof examType !== "string" || !examType.trim()) return { error: "Enter an exam type." };
   if (typeof scheduledAt !== "string" || !scheduledAt) return { error: "Set a date." };
+  const scheduledIso = riyadhInputToIso(scheduledAt);
+  if (!scheduledIso) return { error: "Set a valid date." };
 
   const supabase = await createClient();
   const { error } = await supabase.from("exams").insert({
     classroom_id: classroomId,
     title: title.trim(),
     exam_type: examType.trim(),
-    scheduled_at: new Date(scheduledAt).toISOString(),
+    scheduled_at: scheduledIso,
   });
 
   if (error) return { error: "Could not create exam." };

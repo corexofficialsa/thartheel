@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { isoToRiyadhInput } from "@/lib/format-date";
 import { Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -12,13 +13,6 @@ import { AnswerModeCheckboxes } from "@/components/teacher/answer-mode-checkboxe
 import { updateHomework, type ActionState } from "@/app/(portal)/teacher/homework/actions";
 import type { HomeworkMode } from "@/lib/supabase/types";
 import { shrinkImageThenLimit } from "@/lib/storage/browser-upload";
-
-// datetime-local wants local "YYYY-MM-DDTHH:mm", not an ISO UTC string.
-function toLocalInput(iso: string) {
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
 
 export function EditHomeworkDialog({
   homework,
@@ -58,12 +52,12 @@ export function EditHomeworkDialog({
             <Input id={`title-${homework.id}`} name="title" defaultValue={homework.title} required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor={`due-${homework.id}`}>Due date</Label>
+            <Label htmlFor={`due-${homework.id}`}>Due date (Saudi time)</Label>
             <Input
               id={`due-${homework.id}`}
               name="dueDate"
               type="datetime-local"
-              defaultValue={toLocalInput(homework.due_date)}
+              defaultValue={isoToRiyadhInput(homework.due_date)}
               required
             />
           </div>

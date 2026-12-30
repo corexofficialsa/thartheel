@@ -26,3 +26,28 @@ export function formatDateTime(value: string | Date | null | undefined): string 
   if (!value) return "—";
   return dateTimeFmt.format(new Date(value));
 }
+
+// Date-and-time pickers (<input type="datetime-local">) give a time with no
+// time zone, e.g. "2026-12-30T19:35". It is always academy time (Riyadh,
+// UTC+3, no daylight saving), whatever the server's or teacher's own zone.
+const LOCAL_INPUT = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
+const RIYADH_OFFSET_HOURS = 3;
+
+/** "2026-12-30T19:35" (Riyadh) → ISO UTC string, or null if not valid. */
+export function riyadhInputToIso(value: string): string | null {
+  const m = LOCAL_INPUT.exec(value.trim());
+  if (!m) return null;
+  const [, y, mo, d, h, mi] = m.map(Number);
+  if (h > 23 || mi > 59) return null;
+  const date = new Date(Date.UTC(y, mo - 1, d, h - RIYADH_OFFSET_HOURS, mi));
+  // Reject impossible dates such as 30 February instead of rolling them over.
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+  return date.toISOString();
+}
+
+/** ISO string → "2026-12-30T19:35" in Riyadh time, for a datetime-local input. */
+export function isoToRiyadhInput(iso: string): string {
+  const shifted = new Date(new Date(iso).getTime() + RIYADH_OFFSET_HOURS * 3600_000);
+  return shifted.toISOString().slice(0, 16);
+}

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { riyadhInputToIso } from "@/lib/format-date";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { parseAllowedModes } from "@/lib/homework/modes";
 import { notify } from "@/lib/notify";
@@ -48,6 +49,8 @@ export async function createHomework(_prevState: ActionState, formData: FormData
   if (typeof classroomId !== "string" || !classroomId) return { error: "Select a classroom." };
   if (typeof title !== "string" || !title.trim()) return { error: "Enter a title." };
   if (typeof dueDate !== "string" || !dueDate) return { error: "Set a due date." };
+  const dueIso = riyadhInputToIso(dueDate);
+  if (!dueIso) return { error: "Set a valid due date." };
   const allowedModes = parseAllowedModes(formData);
   if (allowedModes.length === 0) return { error: "Pick at least one accepted answer type." };
 
@@ -65,7 +68,7 @@ export async function createHomework(_prevState: ActionState, formData: FormData
       teacher_id: profile.id,
       title: title.trim(),
       description: typeof description === "string" && description.trim() ? description.trim() : null,
-      due_date: new Date(dueDate).toISOString(),
+      due_date: dueIso,
       allowed_modes: allowedModes,
       attachment_url: image.path,
     })
@@ -147,6 +150,8 @@ export async function updateHomework(_prevState: ActionState, formData: FormData
   if (typeof homeworkId !== "string" || !homeworkId) return { error: "Invalid homework." };
   if (typeof title !== "string" || !title.trim()) return { error: "Enter a title." };
   if (typeof dueDate !== "string" || !dueDate) return { error: "Set a due date." };
+  const dueIso = riyadhInputToIso(dueDate);
+  if (!dueIso) return { error: "Set a valid due date." };
   if (allowedModes.length === 0) return { error: "Pick at least one accepted answer type." };
 
   const profile = await getCurrentProfile();
@@ -165,7 +170,7 @@ export async function updateHomework(_prevState: ActionState, formData: FormData
     .update({
       title: title.trim(),
       description: typeof description === "string" && description.trim() ? description.trim() : null,
-      due_date: new Date(dueDate).toISOString(),
+      due_date: dueIso,
       allowed_modes: allowedModes,
       attachment_url: attachmentUrl,
     })
